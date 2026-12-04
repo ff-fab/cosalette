@@ -2,40 +2,35 @@
   "version": 1,
   "issue": "cos-nxu6",
   "groups": {
-    "debian_pending": {
-      "owner": "cos-nxu6",
-      "expires": "2026-11-29",
-      "reason": "Temporary acceptance of exact previously baselined Debian findings still present in the 2026-11-21 amd64 image. Some are real risks when processing untrusted input or using privileged operations; current advisory-specific review remains incomplete. See .devcontainer/security-review-2026-11-21.md and linked prior reviews. Reassess packages and vendor fixes before expiry. Renewed on 2026-11-22 for seven days under cos-ms5p, with the disposition unchanged. The 2026-11-22 amd64 rescan found no new fingerprints and no fixed upstream release; see .devcontainer/security-review-2026-11-22-renewal.md."
-    },
-    "debian_new": {
-      "owner": "cos-nxu6",
-      "expires": "2026-11-29",
-      "reason": "Temporary acceptance of exact Git, Expat, SQLite, OpenSSL, libslirp, and fzf findings in the 2026-11-21 amd64 scan. Several affect real input or network boundaries; avoid untrusted inputs as described in .devcontainer/security-review-2026-11-21.md. Reassess each fingerprint before expiry. Renewed on 2026-11-22 for seven days under cos-ms5p, with the disposition unchanged. The 2026-11-22 amd64 rescan found no new fingerprints and no fixed upstream release; see .devcontainer/security-review-2026-11-22-renewal.md."
-    },
-    "kerberos_runtime": {
-      "owner": "cos-nxu6",
-      "expires": "2026-11-29",
-      "reason": "Temporary acceptance of exact Kerberos runtime package attributions. KDC and administration server packages are absent from the inventory, but this does not establish every library path unreachable; client authorization-data handling remains a concern. See .devcontainer/security-review-2026-11-21.md; reassess each advisory and Debian status before expiry. Renewed on 2026-11-22 for seven days under cos-ms5p, with the disposition unchanged. The 2026-11-22 amd64 rescan found no new fingerprints and no fixed upstream release; see .devcontainer/security-review-2026-11-22-renewal.md."
-    },
     "kernel_headers": {
       "owner": "cos-nxu6",
-      "expires": "2026-11-29",
-      "reason": "Exact 2026-11-21 linux-libc-dev userspace-header attributions. The package does not supply the running kernel; this disposition does not assess host configuration or backports. Host applicability for the 40 advisory IDs is tracked under cos-dam4. See .devcontainer/security-review-2026-11-21.md. Renewed on 2026-11-22 for seven days under cos-ms5p, with the disposition unchanged. The 2026-11-22 amd64 rescan found no new fingerprints and no fixed upstream release; see .devcontainer/security-review-2026-11-22-renewal.md."
+      "expires": "2026-12-10",
+      "reason": "Image attribution to userspace ABI headers. The CI runner executes its own Azure kernel. Track host applicability separately under cos-dam4. See .devcontainer/security-review-2026-12-04.md."
     },
-    "libxml2_pending": {
+    "ssh_client": {
       "owner": "cos-nxu6",
-      "expires": "2026-11-29",
-      "reason": "Temporary acceptance of exact libxml2 and development-package fingerprints, including CRITICAL CVE-2026-6653. Debian reports the scanned Trixie version vulnerable without a Trixie fix. Do not process untrusted XML; see .devcontainer/security-review-2026-11-21.md and linked prior reviews. Renewed on 2026-11-22 for seven days under cos-ms5p, with the disposition unchanged. The 2026-11-22 amd64 rescan found no new fingerprints and no fixed upstream release; see .devcontainer/security-review-2026-11-22-renewal.md."
+      "expires": "2026-12-10",
+      "reason": "Residual client memory-safety and username-handling risk on remote connections. Use trusted SSH endpoints and fixed usernames. Server advisories require sshd. See .devcontainer/security-review-2026-12-04.md."
     },
-    "openssh_pending": {
+    "parsers": {
       "owner": "cos-nxu6",
-      "expires": "2026-11-29",
-      "reason": "Temporary acceptance of exact OpenSSH client-package fingerprints, including CRITICAL CVE-2026-60002. Client vulnerabilities remain real when connecting to untrusted servers or using untrusted usernames; server-only attribution requires separate executable confirmation. Debian reports no Trixie fix. See .devcontainer/security-review-2026-11-21.md and prior linked reviews. Renewed on 2026-11-22 for seven days under cos-ms5p, with the disposition unchanged. The 2026-11-22 amd64 rescan found no new fingerprints and no fixed upstream release; see .devcontainer/security-review-2026-11-22-renewal.md."
+      "expires": "2026-12-10",
+      "reason": "Residual memory-safety and denial-of-service risk in XML, SQLite, terminal data and archive processing. Restrict inputs to trusted project artifacts for privileged jobs. See .devcontainer/security-review-2026-12-04.md."
     },
-    "go_binaries": {
+    "repository_network": {
       "owner": "cos-nxu6",
-      "expires": "2026-11-29",
-      "reason": "Temporary acceptance of exact findings in the scanned amd64 Go executables. Module versions alone do not establish reachable paths; linked code and TLS or network exposure remain concerns. The Dolt 2.7.6 and beads 1.3.4 updates (PRs #558 and #562) have landed; the remaining Dolt, Task, RootlessKit and Buildx rows have fixed module versions but no fixed upstream release yet. See .devcontainer/security-review-2026-11-21.md and linked prior reviews; remove fixed entries and reassess residual findings before expiry. Renewed on 2026-11-22 for seven days under cos-ms5p, with the disposition unchanged. The 2026-11-22 amd64 rescan found no new fingerprints and no fixed upstream release; see .devcontainer/security-review-2026-11-22-renewal.md."
+      "expires": "2026-12-10",
+      "reason": "Git operations on contributors’ data and network transfers are exposed. Perform these operations on disposable runners without release credentials. Privileged automation must use trusted sources. See .devcontainer/security-review-2026-12-04.md."
+    },
+    "local_tools": {
+      "owner": "cos-nxu6",
+      "expires": "2026-12-10",
+      "reason": "Residual local privilege and input-handling risks in filesystem tools, display clients, GnuPG and system libraries. Avoid privileged operations on contributor-controlled paths, untrusted X servers and untrusted VM networking. See .devcontainer/security-review-2026-12-04.md."
+    },
+    "go_tools": {
+      "owner": "cos-nxu6",
+      "expires": "2026-12-10",
+      "reason": "Six fingerprints in the rebuilt Dolt, Buildx and Syft executables. Use trusted build contexts and archives in privileged jobs and restrict database listeners. Rebuild and scan patched tool releases as available. See .devcontainer/security-review-2026-12-04.md."
     }
   }
 }
