@@ -139,7 +139,7 @@ def prepare_schedule_spec(
             " (coalescing groups require interval=)"
         )
         raise ValueError(msg)
-    return schedule, None, 0.0  # ty: ignore[invalid-return-type]
+    return schedule, None, 0.0  # ty: ignore[invalid-explicit-return]
 
 
 def validate_interval_schedule(

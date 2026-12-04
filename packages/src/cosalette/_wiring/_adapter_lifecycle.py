@@ -250,12 +250,12 @@ async def enter_lifecycle_adapters(
 
 async def enter_single_adapter(adapter: object) -> None:
     """Enter a single adapter's lifecycle outside the exit stack."""
-    await adapter.__aenter__()  # ty: ignore[unresolved-attribute]
+    await adapter.__aenter__()  # ty: ignore[missing-attribute]
 
 
 async def exit_single_adapter(adapter: object) -> None:
     """Exit a single adapter's lifecycle outside the exit stack."""
-    await adapter.__aexit__(None, None, None)  # ty: ignore[unresolved-attribute]
+    await adapter.__aexit__(None, None, None)  # ty: ignore[missing-attribute]
 
 
 async def enter_restartable_adapters(
@@ -365,7 +365,7 @@ async def _reset_single_adapter(
     if not await _cooldown(cooldown, clock, shutdown_event):
         return False
     try:
-        result = adapter.reset()  # ty: ignore[unresolved-attribute]
+        result = adapter.reset()  # ty: ignore[missing-attribute]
         if inspect.isawaitable(result):
             await result
     except Exception:

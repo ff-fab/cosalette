@@ -550,7 +550,7 @@ class TestRestartOnStaleEndToEnd:
 
         @app.telemetry("sensor", interval=10, stale_after=20.0)
         async def sensor(port: _SensorPort) -> dict[str, float]:
-            return {"value": await port.read()}  # ty: ignore[unresolved-attribute]
+            return {"value": await port.read()}  # ty: ignore[missing-attribute]
 
         clock = ManualClock()
         harness = _harness(app, clock)
@@ -588,7 +588,7 @@ class TestRestartOnStaleEndToEnd:
 
         @app.telemetry("sensor", interval=10, stale_after=20.0)
         async def sensor(port: _SensorPort) -> dict[str, float]:
-            return {"value": await port.read()}  # ty: ignore[unresolved-attribute]
+            return {"value": await port.read()}  # ty: ignore[missing-attribute]
 
         @app.command("sensor")
         async def sensor_command(topic: str, payload: str, port: _PortB) -> None:

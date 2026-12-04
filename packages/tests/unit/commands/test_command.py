@@ -566,7 +566,7 @@ class TestCommandRouting:
             await asyncio.sleep(0.05)
 
             # Restore real publish
-            mock_mqtt.publish = original_publish  # ty: ignore[invalid-assignment]
+            mock_mqtt.publish = original_publish
 
             # Third command: still alive
             await mock_mqtt.deliver("testapp/valve/set", "CMD3")
