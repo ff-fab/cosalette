@@ -407,7 +407,7 @@ class TestStoreFactoryResolution:
         """Factory returning non-Store raises TypeError."""
 
         def bad_factory() -> Store:
-            return "not a store"  # ty: ignore[invalid-return-type]
+            return "not a store"  # ty: ignore[invalid-explicit-return]
 
         app = App(name="testapp", store=bad_factory)
 
@@ -616,7 +616,7 @@ class TestResolveEnabled:
         resolve_enabled(tel, dev, cmd, settings, store=None)  # ty: ignore[invalid-argument-type]
 
         assert len(tel) == 1
-        assert tel[0].enabled_spec is True  # ty: ignore[unresolved-attribute]
+        assert tel[0].enabled_spec is True  # ty: ignore[missing-attribute]
 
     def test_callable_falsy_removes_telemetry(self) -> None:
         """A callable returning False drops the registration."""
@@ -643,7 +643,7 @@ class TestResolveEnabled:
         resolve_enabled(tel, dev, cmd, settings, store=None)  # ty: ignore[invalid-argument-type]
 
         assert len(tel) == 1
-        assert tel[0].enabled_spec is True  # ty: ignore[unresolved-attribute]
+        assert tel[0].enabled_spec is True  # ty: ignore[missing-attribute]
 
     def test_resolve_enabled_propagates_to_devices_and_commands(self) -> None:
         """resolve_enabled processes devices and commands, not just telemetry."""
@@ -662,8 +662,8 @@ class TestResolveEnabled:
 
         resolve_enabled(tel, dev, cmd, settings, store=None)  # ty: ignore[invalid-argument-type]
 
-        assert [r.name for r in dev] == ["keep"]  # ty: ignore[unresolved-attribute]
-        assert [r.name for r in cmd] == ["keep"]  # ty: ignore[unresolved-attribute]
+        assert [r.name for r in dev] == ["keep"]  # ty: ignore[missing-attribute]
+        assert [r.name for r in cmd] == ["keep"]  # ty: ignore[missing-attribute]
 
     def test_callable_enabled_persist_without_store_raises(self) -> None:
         """Deferred telemetry with persist= raises if no store configured."""

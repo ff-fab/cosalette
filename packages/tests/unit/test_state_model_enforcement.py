@@ -189,7 +189,7 @@ class TestTelemetryRejectionRouting:
 
         @harness.app.telemetry("sensor", interval=0.01, state_model=Reading)
         async def sensor() -> Reading:
-            return {"sensor": "a"}  # ty: ignore[invalid-return-type]
+            return {"sensor": "a"}  # ty: ignore[invalid-explicit-return]
 
         async def _shutdown() -> None:
             await _shutdown_when_published(harness, "testapp/sensor/error")
@@ -219,7 +219,7 @@ class TestCommandRejectionRouting:
 
         @harness.app.command("thermostat", state_model=Reading)
         async def thermostat() -> Reading:
-            return {"sensor": "a"}  # ty: ignore[invalid-return-type]
+            return {"sensor": "a"}  # ty: ignore[invalid-explicit-return]
 
         async def _drive() -> None:
             await harness.inject_command("thermostat", {})
@@ -242,7 +242,7 @@ class TestCommandRejectionRouting:
 
         @harness.app.command("thermostat", state_model=Reading)
         async def thermostat() -> Reading:
-            return {"sensor": "a", "value": 1.5}  # ty: ignore[invalid-return-type]
+            return {"sensor": "a", "value": 1.5}  # ty: ignore[invalid-explicit-return]
 
         async def _drive() -> None:
             await harness.inject_command("thermostat", {})

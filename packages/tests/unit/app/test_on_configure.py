@@ -38,7 +38,7 @@ class _TestSettings(Settings):
 
     @classmethod
     @override
-    def settings_customise_sources(  # ty: ignore[invalid-method-override]
+    def settings_customise_sources(  # ty: ignore[incompatible-method-override]
         cls,
         settings_cls: type[Settings],  # noqa: ARG003
         init_settings: Any,
@@ -126,7 +126,7 @@ class TestOnConfigureRegistration:
         @app.on_configure
         def second() -> None: ...
 
-        assert [h.__name__ for h in app._configure_hooks] == ["first", "second"]  # ty: ignore[unresolved-attribute]
+        assert [h.__name__ for h in app._configure_hooks] == ["first", "second"]  # ty: ignore[missing-attribute]
 
     async def test_hook_with_no_parameters(self) -> None:
         app = App(name="t", version="1.0.0")

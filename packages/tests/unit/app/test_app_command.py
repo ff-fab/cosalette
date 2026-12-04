@@ -207,7 +207,7 @@ class TestRunAsyncCommand:
             await asyncio.sleep(0.05)
 
             # Restore real publish
-            mock_mqtt.publish = original_publish  # ty: ignore[invalid-assignment]
+            mock_mqtt.publish = original_publish
 
             # Third command: device is still alive (succeeds, sets event)
             await mock_mqtt.deliver("testapp/valve/set", "CMD3")
