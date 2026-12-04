@@ -376,7 +376,7 @@ class TestHealthCheckRunnerProbe:
         status = runner.adapter_health_status[_PortA]
         assert status.healthy is False
         assert status.consecutive_failures == 1
-        calls = reporter.mqtt.publish.call_args_list  # ty: ignore[unresolved-attribute]
+        calls = reporter.mqtt.publish.call_args_list  # ty: ignore[missing-attribute]
         offline_calls = [c for c in calls if c.args[1] == "offline"]
         assert len(offline_calls) == 1
 
@@ -436,7 +436,7 @@ class TestHealthCheckRunnerProbe:
         )
         await runner.run_startup_checks()
 
-        calls = reporter.mqtt.publish.call_args_list  # ty: ignore[unresolved-attribute]
+        calls = reporter.mqtt.publish.call_args_list  # ty: ignore[missing-attribute]
         offline_calls = [c for c in calls if c.args[1] == "offline"]
         assert len(offline_calls) == 2
 
@@ -447,7 +447,7 @@ class TestHealthCheckRunnerProbe:
         )
         await runner.run_startup_checks()
 
-        calls = reporter.mqtt.publish.call_args_list  # ty: ignore[unresolved-attribute]
+        calls = reporter.mqtt.publish.call_args_list  # ty: ignore[missing-attribute]
         offline_calls = [c for c in calls if c.args[1] == "offline"]
         assert any(c.args[0] == "test/availability" for c in offline_calls)
 
