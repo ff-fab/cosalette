@@ -507,7 +507,7 @@ def env_derived_name_app() -> App:
 
     @app.device(
         name=lambda settings: [
-            settings.device_name  # ty: ignore[unresolved-attribute]
+            settings.device_name  # ty: ignore[missing-attribute]
         ]
     )
     async def env_sensor_handler(ctx: DeviceContext) -> None:
@@ -2338,7 +2338,7 @@ def config_file_derived_name_app() -> App:
 
     @app.device(
         name=lambda settings: [
-            settings.device_name  # ty: ignore[unresolved-attribute]
+            settings.device_name  # ty: ignore[missing-attribute]
         ]
     )
     async def cfg_sensor_handler(ctx: DeviceContext) -> None:
@@ -3387,7 +3387,7 @@ def _make_callable_inbound_app(
         @app.inbound(
             name=lambda s: {
                 n: n
-                for n in s.sources  # ty: ignore[unresolved-attribute]
+                for n in s.sources  # ty: ignore[missing-attribute]
             },
             topic=lambda cfg: f"ext/{cfg}/state",
         )
@@ -3548,7 +3548,7 @@ class TestInboundResolveSettings:
         @app.inbound(
             name=lambda s: {
                 n: n
-                for n in s.sources  # ty: ignore[unresolved-attribute]
+                for n in s.sources  # ty: ignore[missing-attribute]
             },
             topic=lambda cfg: "ext/shared/state",
         )
