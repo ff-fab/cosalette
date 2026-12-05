@@ -175,7 +175,7 @@ class HealthCheckRunner:
         try:
             healthy = bool(
                 await asyncio.wait_for(
-                    adapter.health_check(),  # ty: ignore[unresolved-attribute]
+                    adapter.health_check(),  # ty: ignore[missing-attribute]
                     timeout=timeout,
                 )
             )

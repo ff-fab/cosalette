@@ -1065,7 +1065,7 @@ class TestTypedCommandBinding:
             if topic.endswith("/state"):
                 state_published.set()
 
-        mock_mqtt.publish = _tracking_publish  # ty: ignore[invalid-assignment]
+        mock_mqtt.publish = _tracking_publish
 
         @app.command("heater")
         async def handle() -> _ThermoState:
@@ -1375,7 +1375,7 @@ class TestTypedValidationErrorRouting:
             if "error" in topic:
                 error_published.set()
 
-        mock_mqtt.publish = _tracking_publish  # ty: ignore[invalid-assignment]
+        mock_mqtt.publish = _tracking_publish
 
         @app.telemetry("sensor", interval=3600, triggerable=True)
         async def sensor(
@@ -1432,7 +1432,7 @@ class TestTypedValidationErrorRouting:
             if "error" in topic:
                 error_published.set()
 
-        mock_mqtt.publish = _tracking_publish  # ty: ignore[invalid-assignment]
+        mock_mqtt.publish = _tracking_publish
 
         @app.telemetry("sensor", interval=0.01)
         async def sensor() -> _ThermoState:
@@ -1441,7 +1441,7 @@ class TestTypedValidationErrorRouting:
             # Return a plain dict missing required fields — will fail serialisation
             # on pydantic strict validation; we patch normalize_return to raise.
             enough.set()
-            return {"bad": True}  # ty: ignore[invalid-return-type]
+            return {"bad": True}  # ty: ignore[invalid-explicit-return]
 
         shutdown = asyncio.Event()
 
@@ -1488,7 +1488,7 @@ class TestTypedValidationErrorRouting:
             a_called.set()
             # Return an int — pydantic cannot coerce to _ThermoState
             # → ReturnValidationError
-            return 42  # ty: ignore[invalid-return-type]
+            return 42  # ty: ignore[invalid-explicit-return]
 
         @app.telemetry("sensor_b", interval=0.01, group="g")
         async def sensor_b() -> dict[str, object]:
@@ -1613,7 +1613,7 @@ class TestTypedReturnNormalizationSideEffects:
         async def sensor(state: _ReactorState) -> _ThermoState:
             state.mark("ran")
             handler_called.set()
-            return {"bad": True}  # ty: ignore[invalid-return-type]
+            return {"bad": True}  # ty: ignore[invalid-explicit-return]
 
         async def _shutdown() -> None:
             await handler_called.wait()
@@ -1669,7 +1669,7 @@ class TestTypedReturnNormalizationSideEffects:
         @harness.app.telemetry("sensor_a", interval=5.0, group="g")
         async def sensor_a() -> _ThermoState:
             a_called.set()
-            return {"bad": True}  # ty: ignore[invalid-return-type]
+            return {"bad": True}  # ty: ignore[invalid-explicit-return]
 
         @harness.app.telemetry("sensor_b", interval=5.0, group="g")
         async def sensor_b() -> dict[str, object]:
@@ -1746,7 +1746,7 @@ class TestTypedReturnNormalizationSideEffects:
         @harness.app.telemetry("sensor", interval=5.0, circuit_breaker=cb)
         async def sensor() -> _ThermoState:
             handler_called.set()
-            return {"bad": True}  # ty: ignore[invalid-return-type]
+            return {"bad": True}  # ty: ignore[invalid-explicit-return]
 
         async def _shutdown() -> None:
             await handler_called.wait()

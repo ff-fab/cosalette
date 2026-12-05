@@ -99,7 +99,7 @@ def validate_task_failure_policy(value: object) -> TaskFailurePolicy:
         allowed = ", ".join(repr(p) for p in TASK_FAILURE_POLICIES)
         msg = f"on_task_failure must be one of {allowed}, got {value!r}"
         raise ValueError(msg)
-    return value  # ty: ignore[invalid-return-type]
+    return value  # ty: ignore[invalid-explicit-return]
 
 
 def resolve_task_failure_policy(
