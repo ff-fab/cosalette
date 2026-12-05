@@ -77,16 +77,16 @@ RUN set -eux; \
 # renovate: datasource=deb depName=docker-ce extractVersion=^5:(?<version>.+)~debian\.13~trixie$ registryUrl=https://download.docker.com/linux/debian?suite=trixie&components=stable&binaryArch=amd64
 ARG DOCKER_VERSION=29.10.0-1
 # renovate: datasource=deb depName=containerd.io extractVersion=^(?<version>.+)~debian\.13~trixie$ registryUrl=https://download.docker.com/linux/debian?suite=trixie&components=stable&binaryArch=amd64
-ARG CONTAINERD_VERSION=2.4.2-3
+ARG CONTAINERD_VERSION=2.4.2-4
 # renovate: datasource=deb depName=docker-buildx-plugin extractVersion=^(?<version>.+)~debian\.13~trixie$ registryUrl=https://download.docker.com/linux/debian?suite=trixie&components=stable&binaryArch=amd64
 ARG BUILDX_VERSION=0.39.1-1
 # RootlessKit is pinned above Docker's bundled binary, which still links vulnerable
 # x/net and x/crypto versions (PR 505 scan). Renovate bumps the version and
 # .github/workflows/renovate-checksums.yml commits both verified checksums (ADR-090).
 # renovate: datasource=github-releases depName=rootless-containers/rootlesskit
-ARG ROOTLESSKIT_VERSION=v3.3.0
-ARG ROOTLESSKIT_SHA256_AMD64=0e757c8f80510d764df8c9a5f169805580b48d02329f0a200900e261ecec27ed
-ARG ROOTLESSKIT_SHA256_ARM64=7a159e79ef3e65e1f2702ab89537bb79de67b433428328b9626cf75786dbe43a
+ARG ROOTLESSKIT_VERSION=v3.4.0
+ARG ROOTLESSKIT_SHA256_AMD64=1a0a0f65c557f0a4af408e2843b9d6ffbef7a14b31b97e8a0d1c42a8339a736a
+ARG ROOTLESSKIT_SHA256_ARM64=024c5ec14d5f90d1db5afc0498c0bad6aa7fa66d5a5b02d30608f6b01e448e4a
 # DL3008 suppressed for general utility packages (jq, fzf, ripgrep).
 # These are intentionally unpinned: they come from Debian's signed repos with
 # built-in integrity checks, security patches arrive via base image updates,
@@ -210,10 +210,10 @@ COPY --chmod=0755 docker-runtime.sh /usr/local/share/docker-runtime.sh
 
 # Install go-task (task runner - https://github.com/go-task/task)
 # renovate: datasource=github-releases depName=go-task/task
-ARG TASK_VERSION=v3.54.0
+ARG TASK_VERSION=v3.55.0
 # SHA-256 digests, refreshed on Renovate bumps by .github/workflows/renovate-checksums.yml (ADR-090)
-ARG TASK_SHA256_AMD64=680859dbb4d881a9c72d4d9a8f510825450849af8567deacd7302c01124416fb
-ARG TASK_SHA256_ARM64=d7189d439d4a6058e39e1b2acd7c8b27acd4856691b408f23b242e4294e1df5b
+ARG TASK_SHA256_AMD64=82ed42072d958476ee5da1619366bcc6bff06cc567eb1403e83be3b03a21dd03
+ARG TASK_SHA256_ARM64=6dadcfe592c04b1ac4cbb3175cf4388a61e01359ce699164a2ddf441a50d36db
 # DL3003 suppressed: cd in a single RUN is scoped to that layer; WORKDIR would
 # persist across layers. Using cd here is intentional and safe.
 # hadolint ignore=DL3003
@@ -254,7 +254,7 @@ RUN set -eux; \
 # is macOS-only as of beads v1.0.0.
 # The official image ships the same static binary as the release tarball;
 # Renovate updates its tag and digest together (ADR-090).
-COPY --from=dolthub/dolt:2.7.6@sha256:53bbb2a2025e3c5298e08c0caa375aef6db1497aea4295995af4c8daf1431479 /usr/local/bin/dolt /usr/local/bin/dolt
+COPY --from=dolthub/dolt:2.7.9@sha256:c8682abf0c6163202eed9ef59a01e3cd8618ebfb041c2f96274ee97b7d822761 /usr/local/bin/dolt /usr/local/bin/dolt
 # Dolt stores this setting per home; configure build-time root and vscode.
 RUN dolt config --global --add versioncheck.disabled true \
     && runuser -u vscode -- env HOME=/home/vscode \
@@ -371,10 +371,10 @@ RUN set -eux; \
 
 # Install opencode (AI coding agent — https://opencode.ai)
 # renovate: datasource=github-releases depName=anomalyco/opencode
-ARG OPENCODE_VERSION=v1.19.5
+ARG OPENCODE_VERSION=v1.19.6
 # SHA-256 digests, refreshed on Renovate bumps by .github/workflows/renovate-checksums.yml (ADR-090)
-ARG OPENCODE_SHA256_AMD64=588310a336fa3b9df36b3f0225b26f679d453efaad0cf3d66c3651ef3ec1647a
-ARG OPENCODE_SHA256_ARM64=fae5be262d693b7c5e562856cc473e59e741772936db0c0600ac0d5ed5bd088b
+ARG OPENCODE_SHA256_AMD64=47734e08968b30cc22a0bffb6d9feeed76ad4aa743213a12122040392d09a057
+ARG OPENCODE_SHA256_ARM64=5b68c1f4c5e75b4134e664cc8f36d634d64208d4fcfe5bcf3b48bab699c2dbac
 RUN set -eux; \
     ARCH=$(dpkg --print-architecture); \
     case "${ARCH}" in \

@@ -364,16 +364,20 @@ class TestHealthCommand:
         ("args", "diagnostic"),
         [
             pytest.param(
-                ["--max-age", "-1"], "not in the range", id="negative-max-age"
+                ["--max-age", "-1"],
+                "Invalid value for '--max-age'",
+                id="negative-max-age",
             ),
             pytest.param(
-                ["--max-age", "abc"], "not a valid float", id="non-numeric-max-age"
+                ["--max-age", "abc"],
+                "Invalid value for '--max-age'",
+                id="non-numeric-max-age",
             ),
             pytest.param(
                 ["--max-age", "inf"], "expected a finite number", id="infinite-max-age"
             ),
             pytest.param(
-                ["--max-age", "nan"], "expected a finite number", id="nan-max-age"
+                ["--max-age", "nan"], "Invalid value for '--max-age'", id="nan-max-age"
             ),
             pytest.param(["--bogus"], "No such option: --bogus", id="unknown-option"),
             pytest.param(

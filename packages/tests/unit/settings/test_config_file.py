@@ -36,7 +36,7 @@ class _ProbeSettings(Settings):
         env_nested_delimiter="__",
         env_file=None,
         extra="ignore",
-        config_file=None,  # ty: ignore[invalid-key]
+        config_file=None,  # ty: ignore[unknown-typed-dict-constructor-key]
     )
     value: str = "default"
     count: int = 0
@@ -307,7 +307,7 @@ class TestRuntimeOverride:
                 env_nested_delimiter="__",
                 env_file=None,
                 extra="ignore",
-                config_file=str(tmp_path / "missing.toml"),  # ty: ignore[invalid-key]
+                config_file=str(tmp_path / "missing.toml"),  # ty: ignore[unknown-typed-dict-constructor-key]
             )
             value: str = "default"
 
@@ -431,7 +431,7 @@ class TestSentinelSemantics:
                 env_nested_delimiter="__",
                 env_file=None,
                 extra="ignore",
-                config_file=str(cfg),  # ty: ignore[invalid-key]
+                config_file=str(cfg),  # ty: ignore[unknown-typed-dict-constructor-key]
             )
             value: str = "default"
 
@@ -449,7 +449,7 @@ class TestSentinelSemantics:
                 env_nested_delimiter="__",
                 env_file=None,
                 extra="ignore",
-                config_file=str(cfg),  # ty: ignore[invalid-key]
+                config_file=str(cfg),  # ty: ignore[unknown-typed-dict-constructor-key]
             )
             value: str = "default"
 
@@ -466,7 +466,7 @@ class TestSentinelSemantics:
                 env_nested_delimiter="__",
                 env_file=None,
                 extra="ignore",
-                config_file=str(default_cfg),  # ty: ignore[invalid-key]
+                config_file=str(default_cfg),  # ty: ignore[unknown-typed-dict-constructor-key]
             )
             value: str = "default"
 
