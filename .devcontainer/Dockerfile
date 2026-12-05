@@ -311,18 +311,18 @@ RUN set -eux; \
 # the dolt/beads pattern elsewhere in this file. RUST_VERSION uses major.minor because rustup
 # resolves the latest stable patch automatically (e.g. 1.98 → 1.98.1).
 # renovate: datasource=github-releases depName=rust-lang/rust extractVersion=^(?<version>\d+\.\d+)\.\d+$
-ARG RUST_VERSION=1.99
+ARG RUST_VERSION=1.100
 # renovate: datasource=crate depName=cargo-audit
-ARG CARGO_AUDIT_VERSION=0.22.2
+ARG CARGO_AUDIT_VERSION=0.23.0
 # renovate: datasource=crate depName=cargo-auditable
 ARG CARGO_AUDITABLE_VERSION=0.7.7
 # cargo-deny is installed from its GitHub release (not crates.io), so Renovate tracks
 # that release and .github/workflows/renovate-checksums.yml commits both verified
 # checksums (ADR-090).
 # renovate: datasource=github-releases depName=EmbarkStudios/cargo-deny
-ARG CARGO_DENY_VERSION=0.20.2
-ARG CARGO_DENY_SHA256_AMD64=9f12ed4c49936e09b48bf862b595cde2fe64fcbd9d74dfacac6131ca824c8d5f
-ARG CARGO_DENY_SHA256_ARM64=995c82be0defc7a025cae49a2aa2644ce8245c9a3318fc4103907c6a285e8c7d
+ARG CARGO_DENY_VERSION=0.22.2
+ARG CARGO_DENY_SHA256_AMD64=9f831cfb5d03a5093c0810091a7bd3b5e4724a1288cbe5718d8ce8cef2590adf
+ARG CARGO_DENY_SHA256_ARM64=e35a08517fd126a360361b316af76fbbbb55e608ce765010a9b5a537851b80fd
 # Install to the vscode user's home so devcontainer feature layers (run as root
 # after this layer) cannot create root-owned files inside CARGO_HOME.
 ENV RUSTUP_HOME=/home/vscode/.rustup \
@@ -397,9 +397,9 @@ RUN set -eux; \
 # Renovate's checksum workflow verifies both architectures against Anthropic's
 # versioned manifest before refreshing these ARGs.
 # renovate: datasource=npm depName=@anthropic-ai/claude-code
-ARG CLAUDE_CODE_VERSION=2.1.325
-ARG CLAUDE_CODE_SHA256_AMD64=0dc4f4a9a165fc60746d7ae8489712e5fc352f1e7ad4eb22e7141bd0812eb0cf
-ARG CLAUDE_CODE_SHA256_ARM64=7b6e484b1989a5a14a4b354709ccc8672518a3ec5b9ccd7981fc6254327fde67
+ARG CLAUDE_CODE_VERSION=2.1.332
+ARG CLAUDE_CODE_SHA256_AMD64=a2df1f41bb00250992926420d0063f89b127cb81abdd284dbefb80c50ff1d026
+ARG CLAUDE_CODE_SHA256_ARM64=50c305fcb8912851ce774429131d94ed6f84edbe3d8d0ed7a59dade5d893acc0
 # Claude Code is a local/interactive dev tool only — CI never invokes `claude`.
 # Default to installing it (local devcontainer builds via VS Code / `devcontainer
 # up` get it out of the box); the CI devcontainer-build workflows set
