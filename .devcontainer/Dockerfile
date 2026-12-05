@@ -371,10 +371,10 @@ RUN set -eux; \
 
 # Install opencode (AI coding agent — https://opencode.ai)
 # renovate: datasource=github-releases depName=anomalyco/opencode
-ARG OPENCODE_VERSION=v1.19.6
+ARG OPENCODE_VERSION=v2.4.2
 # SHA-256 digests, refreshed on Renovate bumps by .github/workflows/renovate-checksums.yml (ADR-090)
-ARG OPENCODE_SHA256_AMD64=47734e08968b30cc22a0bffb6d9feeed76ad4aa743213a12122040392d09a057
-ARG OPENCODE_SHA256_ARM64=5b68c1f4c5e75b4134e664cc8f36d634d64208d4fcfe5bcf3b48bab699c2dbac
+ARG OPENCODE_SHA256_AMD64=452912288f934d1771bd5bd0d8611ba3a6adc3db3ac3333c37facf373770ba66
+ARG OPENCODE_SHA256_ARM64=bf8d18dde87224629341ff398e76c7c17216b9b406affc728b6c1a5c136abf93
 RUN set -eux; \
     ARCH=$(dpkg --print-architecture); \
     case "${ARCH}" in \
