@@ -7,7 +7,7 @@
 # pass/fail status and links to failed runs for easy debugging.
 #
 # Exit codes:
-#   0 — all checks passed (or skipped)
+#   0 — all checks passed, were skipped, or were neutral
 #   1 — one or more checks failed
 #   2 — usage error (missing PR number or gh not available)
 #   3 — repeated API failures (likely expired gh auth token)
@@ -104,7 +104,7 @@ failed=0
 while IFS=$'\t' read -r name state link; do
     case "$state" in
         SUCCESS)  icon="✅" ;;
-        SKIPPED)  icon="⬜" ;;
+        SKIPPED|NEUTRAL) icon="⬜" ;;
         FAILURE)  icon="❌"; failed=$((failed + 1)) ;;
         *)        icon="⚠️ "; failed=$((failed + 1)) ;;
     esac
@@ -118,7 +118,7 @@ if [ "$failed" -gt 0 ]; then
     echo "Failed checks (${failed}):"
     echo ""
     while IFS=$'\t' read -r name state link; do
-        if [ "$state" != "SUCCESS" ] && [ "$state" != "SKIPPED" ]; then
+        if [ "$state" != "SUCCESS" ] && [ "$state" != "SKIPPED" ] && [ "$state" != "NEUTRAL" ]; then
             echo "  ❌ ${name}"
             echo "     ${link}"
             echo ""
