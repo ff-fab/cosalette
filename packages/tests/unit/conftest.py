@@ -72,7 +72,7 @@ class _TestMySettings(Settings):
 
     @classmethod
     @override
-    def settings_customise_sources(  # ty: ignore[invalid-method-override]
+    def settings_customise_sources(  # ty: ignore[incompatible-method-override]
         cls,
         settings_cls: type[Settings],  # noqa: ARG003
         init_settings: Any,

@@ -385,7 +385,7 @@ class TestErrorPipelineIntegration:
                 raise RuntimeError("MQTT connection lost")
             await original_publish(topic, payload, retain=retain, qos=qos)
 
-        harness.mqtt.publish = _tracking_publish  # ty: ignore[invalid-assignment]
+        harness.mqtt.publish = _tracking_publish
 
         @harness.app.telemetry("sensor", interval=0.01)
         async def sensor_telemetry(ctx: DeviceContext) -> dict[str, object]:
@@ -396,7 +396,7 @@ class TestErrorPipelineIntegration:
         try:
             await asyncio.wait_for(harness.run(), timeout=5.0)
         finally:
-            harness.mqtt.publish = original_publish  # ty: ignore[invalid-assignment]
+            harness.mqtt.publish = original_publish
 
         # Verify successful messages were published before failure
         sensor_messages = harness.mqtt.get_messages_for("testapp/sensor/state")

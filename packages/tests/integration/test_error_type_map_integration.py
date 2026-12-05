@@ -310,7 +310,7 @@ class TestRejectedTypedCommandInput:
         def register() -> None:
             @harness.app.command("valve")
             async def handle(payload: str) -> _ValveCmd:
-                return {"state": "ajar"}  # ty: ignore[invalid-return-type]
+                return {"state": "ajar"}  # ty: ignore[invalid-explicit-return]
 
         await _deliver(harness, register, "testapp/valve/set", "go")
 

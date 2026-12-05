@@ -131,7 +131,7 @@ def _make_runner(
 
 def _online_published(reporter: HealthReporter, device: str = "blind") -> bool:
     """Whether *device*'s availability topic received ``"online"``."""
-    calls = reporter.mqtt.publish.call_args_list  # ty: ignore[unresolved-attribute]
+    calls = reporter.mqtt.publish.call_args_list  # ty: ignore[missing-attribute]
     topic = f"{reporter.topic_prefix}/{device}/availability"
     return any(c.args[:2] == (topic, "online") for c in calls)
 
@@ -641,7 +641,7 @@ class TestRecoveryAfterFailedRestart:
             await runner.run_startup_checks()
         assert restart_cb.await_count == 1
         runner._checkables[_PortA] = _HealthyAdapter()
-        reporter.mqtt.publish.reset_mock()  # ty: ignore[unresolved-attribute]
+        reporter.mqtt.publish.reset_mock()  # ty: ignore[missing-attribute]
         return runner, reporter, restart_cb
 
     async def test_recovered_adapter_restores_tasks_then_goes_online(self) -> None:
