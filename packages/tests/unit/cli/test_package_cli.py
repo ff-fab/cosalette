@@ -44,6 +44,7 @@ from cosalette._package_cli._json_config import (
     _is_uv_workspace,
     _relocatable_mcp_command,
 )
+from cosalette._package_cli._utils import _find_repo_root, _is_git_marker
 
 pytestmark = pytest.mark.unit
 
@@ -84,6 +85,11 @@ def temp_workspace(tmp_path: Path, monkeypatch):
     """Temporary workspace directory that simulates a real repo structure."""
     # Change to temp directory
     monkeypatch.chdir(tmp_path)
+
+    # Mark tmp_path as the repo root so the upward search stops here and never
+    # reaches a .git in an ancestor such as /tmp (keeps writes inside tmp_path).
+    (tmp_path / ".git").mkdir()
+    (tmp_path / ".git" / "HEAD").write_text("ref: refs/heads/main\n")
 
     # Create the standard directory structure
     (tmp_path / ".github" / "instructions").mkdir(parents=True)
@@ -151,6 +157,62 @@ class TestHelperFunctions:
         result = _is_canonical_default_target(invalid_path)
 
         assert result is False
+
+
+class TestFindRepoRoot:
+    """The upward search accepts only a .git marker that git would accept.
+
+    Technique: Equivalence Partitioning (repository dir, worktree file, empty
+    dir, unrelated file) and Error Guessing (a stray empty ``.git`` in an
+    ancestor, as left in ``/tmp`` by a tool, must not capture the search).
+    """
+
+    def test_repository_directory_is_root(
+        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        (tmp_path / ".git").mkdir()
+        (tmp_path / ".git" / "HEAD").write_text("ref: refs/heads/main\n")
+        nested = tmp_path / "src" / "pkg"
+        nested.mkdir(parents=True)
+        monkeypatch.chdir(nested)
+
+        assert _find_repo_root() == tmp_path.resolve()
+
+    def test_worktree_gitdir_file_is_root(
+        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        (tmp_path / ".git").write_text("gitdir: /elsewhere/.git/worktrees/wt\n")
+        monkeypatch.chdir(tmp_path)
+
+        assert _find_repo_root() == tmp_path.resolve()
+
+    def test_empty_git_directory_in_ancestor_is_skipped(
+        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        (tmp_path / ".git").mkdir()
+        project = tmp_path / "project"
+        project.mkdir()
+        (project / ".git").mkdir()
+        (project / ".git" / "HEAD").write_text("ref: refs/heads/main\n")
+        monkeypatch.chdir(project)
+
+        assert _find_repo_root() == project.resolve()
+
+    @pytest.mark.parametrize("content", ["", "not a gitdir pointer\n"])
+    def test_file_without_gitdir_pointer_is_not_a_marker(
+        self, tmp_path: Path, content: str
+    ) -> None:
+        (tmp_path / ".git").write_text(content)
+
+        assert _is_git_marker(tmp_path / ".git") is False
+
+    def test_directory_without_head_is_not_a_marker(self, tmp_path: Path) -> None:
+        (tmp_path / ".git").mkdir()
+
+        assert _is_git_marker(tmp_path / ".git") is False
+
+    def test_missing_entry_is_not_a_marker(self, tmp_path: Path) -> None:
+        assert _is_git_marker(tmp_path / ".git") is False
 
 
 # =============================================================================
