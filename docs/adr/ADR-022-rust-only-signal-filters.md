@@ -9,7 +9,7 @@ tags: [signal-filters, dependencies]
 
 ## Status
 
-Accepted **Date:** 2026-03-09 | Amended **Date:** 2026-05-10
+Accepted **Date:** 2026-03-09 | Amended **Date:** 2026-05-10 | Amended **Date:** 2026-12-13
 
 ## Context
 
@@ -115,3 +115,8 @@ validated against the Python reference.
 
 !!! note "Editorial note (2026-05-10)"
     Implementation note (2026-05-10): The `Filter` protocol previously described as residing in `cosalette._filters` has been relocated to `cosalette._strategies._filters` as part of the 0.4.0 module-layout restructuring. The `cosalette.filters` public facade (import path for downstream users) is unchanged.
+
+## Amendment (2026-12-13) — Minor
+
+!!! note "Editorial note (2026-12-13)"
+    orjson, cited above as an existing compiled dependency, was removed by ADR-092, which superseded ADR-021. The compiled-dependency precedent still holds through pydantic (pydantic-core).

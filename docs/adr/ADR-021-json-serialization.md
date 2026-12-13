@@ -1,5 +1,5 @@
 ---
-status: Accepted
+status: Superseded by ADR-092
 date: 2026-03-07
 impact: moderate
 tags: [serialization]
@@ -9,7 +9,9 @@ tags: [serialization]
 
 ## Status
 
-Accepted **Date:** 2026-03-07
+Superseded by ADR-092 **Date:** 2026-03-07
+
+**Superseded by:** [ADR-092](ADR-092-standard-library-json-backend-behind-cosalette-json.md) — the backend is the standard library `json`, not orjson, which is no longer a dependency (PYSEC-2026-4403..4406, cos-eg82). Still valid: all JSON goes through the private `cosalette._json` module with `dumps`, `dumps_pretty`, `loads` and `JSONDecodeError`, and the wire contract recorded here (compact or 2-space output, literal UTF-8, NaN/Infinity as null, str-only keys, 64-bit integers).
 
 ## Context
 
