@@ -94,7 +94,7 @@ show the messages published when the app lists the type, for example with
 
 ```text
 # Invalid JSON
-{"error_type": "invalid_json", "message": "unexpected character, expected a JSON value: line 1 column 13 (char 12)", "device": "light"}
+{"error_type": "invalid_json", "message": "Expecting value: line 1 column 13 (char 12)", "device": "light"}
 
 # Missing routing field
 {"error_type": "missing_sub_key", "message": "Missing field 'command' in command payload", "device": "light"}

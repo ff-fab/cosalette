@@ -777,7 +777,7 @@ class AppHarness:
             else:
                 topic = f"{topic_prefix}/{name}/set"
 
-        # Serialize payload using the project's JSON backend (orjson) for
+        # Serialize payload using the project's JSON helpers (cosalette._json) for
         # consistency with production encoding behaviour.
         payload_str = _json_dumps(payload) if isinstance(payload, dict) else payload
 
