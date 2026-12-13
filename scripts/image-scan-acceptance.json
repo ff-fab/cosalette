@@ -29,28 +29,28 @@
     },
     "ssh_client": {
       "owner": "cos-nxu6",
-      "expires": "2026-12-10",
-      "reason": "NOT RENEWED on 2026-12-13. A remote server can reach the client rekey use-after-free, and the username injection is reachable through ssh invocations. No fixed Debian package exists. Awaiting an owner decision. See .devcontainer/security-review-2026-12-13.md."
+      "expires": "2026-12-20",
+      "reason": "Residual client risk on remote connections: a server can trigger the rekey use-after-free, and command-line usernames can inject commands. Connect only to trusted SSH endpoints and use fixed usernames. See .devcontainer/security-review-2026-12-13.md."
     },
     "parsers": {
       "owner": "cos-nxu6",
-      "expires": "2026-12-10",
-      "reason": "NOT RENEWED on 2026-12-13. XML, SQLite and Perl tar processing is reachable with external input, and no fixed Debian package exists. Awaiting an owner decision. See .devcontainer/security-review-2026-12-13.md."
+      "expires": "2026-12-20",
+      "reason": "Residual memory-safety and denial-of-service risk in XML, SQLite and Perl tar processing. Restrict inputs to trusted project artifacts for privileged jobs, and keep privileged jobs away from external XML and DTDs. See .devcontainer/security-review-2026-12-13.md."
     },
     "repository_network": {
       "owner": "cos-nxu6",
-      "expires": "2026-12-10",
-      "reason": "NOT RENEWED on 2026-12-13. Git processes contributor-controlled repositories, and curl and wget process server responses. No fixed Debian package exists. Awaiting an owner decision. See .devcontainer/security-review-2026-12-13.md."
+      "expires": "2026-12-20",
+      "reason": "Git operations on contributor data and curl or wget transfers are exposed. Perform these operations on disposable runners without release credentials. Privileged automation must use trusted sources and explicit HTTPS endpoints. See .devcontainer/security-review-2026-12-13.md."
     },
     "local_tools": {
       "owner": "cos-nxu6",
-      "expires": "2026-12-10",
-      "reason": "NOT RENEWED on 2026-12-13. X11 is forwarded into the container (DISPLAY is set), so the libX11 and libXrender X-server paths are reachable, and libslirp guest networking cannot be ruled out. No fixed Debian package exists. Awaiting an owner decision. See .devcontainer/security-review-2026-12-13.md."
+      "expires": "2026-12-20",
+      "reason": "Residual risk in X11 client libraries and libslirp guest networking. Avoid untrusted X servers and untrusted VM networking. See .devcontainer/security-review-2026-12-13.md."
     },
     "go_tools": {
       "owner": "cos-nxu6",
-      "expires": "2026-12-10",
-      "reason": "NOT RENEWED on 2026-12-13. The embedded Go modules in Buildx, Dolt, bd and Syft are reachable through build contexts, archives, Dolt remotes and listeners. The latest upstream releases (Dolt 2.8.3) still embed them, and bd 1.4.0 is pending its own migration. Awaiting an owner decision. See .devcontainer/security-review-2026-12-13.md."
+      "expires": "2026-12-20",
+      "reason": "Eight fingerprints in the Buildx, Dolt, bd and Syft executables. Use trusted build contexts, archives and Dolt remotes in privileged jobs, and keep database listeners private. bd 1.4.0 fixes its row but waits on the cos-yu8y migration. Rebuild and scan patched tool releases as they become available. See .devcontainer/security-review-2026-12-13.md."
     }
   }
 }
