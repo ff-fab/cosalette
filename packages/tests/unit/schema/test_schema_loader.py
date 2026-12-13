@@ -178,7 +178,7 @@ class TestRequireOptional:
 
 
 class TestJsonSchemaFile:
-    """A ``*.json`` schema file is parsed with orjson, without PyYAML.
+    """A ``*.json`` schema file is parsed with cosalette._json, without PyYAML.
 
     Test Techniques Used:
         - Equivalence Partitioning: ``.json`` (any case) vs. other suffixes;

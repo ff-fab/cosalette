@@ -161,9 +161,9 @@ def _resolve_refs(
 async def _parse_text_source(source: SchemaSource) -> dict[str, Any]:
     """Parse *source* as JSON (``*.json`` file) or YAML (anything else)."""
     if _is_json_source(source):
-        import orjson
+        from cosalette._json import loads
 
-        fmt, parse = "JSON", orjson.loads
+        fmt, parse = "JSON", loads
     else:
         require_optional("yaml", "A YAML schema", JSON_SCHEMA_ALTERNATIVE)
         import yaml

@@ -99,7 +99,7 @@ ARG ROOTLESSKIT_SHA256_ARM64=024c5ec14d5f90d1db5afc0498c0bad6aa7fa66d5a5b02d3060
 # the layer returns to / without changing the image's configured WORKDIR.
 # Refresh the apt layer when reviewing image vulnerabilities. BuildKit otherwise
 # reuses the previous upgrade even when Debian has published security updates.
-ARG APT_SECURITY_REFRESH=2026-11-21
+ARG APT_SECURITY_REFRESH=2026-12-13
 # hadolint ignore=DL3008,DL3003,SC1091
 RUN rm -f /etc/apt/sources.list.d/yarn.list \
     && apt-get update && export DEBIAN_FRONTEND=noninteractive \

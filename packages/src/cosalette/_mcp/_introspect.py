@@ -5,8 +5,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from typing import TYPE_CHECKING, Any, cast
 
-import orjson
-
+from cosalette._json import dumps_pretty
 from cosalette._registration._model import _UNSET
 from cosalette._settings._ref import SettingRef
 from cosalette._utils import _callable_qualname
@@ -368,8 +367,7 @@ def format_registry_json(snapshot: dict[str, Any]) -> str:
     Returns:
         A pretty-printed JSON string.
     """
-    result: str = orjson.dumps(snapshot, option=orjson.OPT_INDENT_2).decode()
-    return result
+    return dumps_pretty(snapshot)
 
 
 def format_registry_table(snapshot: dict[str, Any]) -> str:

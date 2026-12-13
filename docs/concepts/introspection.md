@@ -263,7 +263,7 @@ snapshot = build_registry_snapshot(app)
 # Human-readable table
 print(format_registry_table(snapshot))
 
-# Indented JSON via orjson (same formatter the cosalette_inspect_app MCP tool uses)
+# Indented JSON (same formatter the cosalette_inspect_app MCP tool uses)
 print(format_registry_json(snapshot))
 ```
 
@@ -271,8 +271,8 @@ print(format_registry_json(snapshot))
 commands, streams, periodic, adapters), omitting empty sections. Booleans are
 rendered as ✓/— and missing values as —.
 
-`format_registry_json` delegates to `orjson` with two-space indentation,
-consistent with [ADR-021](../adr/ADR-021-json-serialization.md).
+`format_registry_json` delegates to `cosalette._json.dumps_pretty` (stdlib `json`,
+two-space indentation, literal UTF-8), consistent with [ADR-021](../adr/ADR-021-json-serialization.md).
 
 ## Introspection Accessors
 

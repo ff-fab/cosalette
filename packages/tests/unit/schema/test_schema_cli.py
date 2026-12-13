@@ -3870,7 +3870,7 @@ class TestDumpFormat:
     ) -> None:
         """A non-string dict key cannot be JSON; exit with a clear error.
 
-        Test Technique: Error Guessing — orjson rejects non-str keys.
+        Test Technique: Error Guessing — cosalette._json rejects non-str keys.
         """
         # Arrange
         doc = {"asyncapi": "3.0.0", "channels": {1: {}}}
