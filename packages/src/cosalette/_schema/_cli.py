@@ -95,7 +95,7 @@ def _dump_document(data: object, format_name: str) -> str:
     YAML goes through :func:`_dump_yaml`.  JSON goes through
     :func:`cosalette._json.dumps_pretty` (ADR-021): 2-space indent, source key
     order, literal non-ASCII, and no PyYAML import.  JSON has no NaN or
-    Infinity (orjson writes ``null``) and only string keys; a non-string key
+    Infinity (they are written as ``null``) and only string keys; a non-string key
     exits with EXIT_CONFIG_ERROR.
     """
     if format_name == "yaml":
@@ -104,7 +104,7 @@ def _dump_document(data: object, format_name: str) -> str:
 
     try:
         return dumps_pretty(data)
-    except TypeError as exc:  # orjson.JSONEncodeError, e.g. a non-str dict key
+    except TypeError as exc:  # e.g. a non-str dict key
         typer.echo(
             f"Error: The document cannot be written as JSON: {exc}. Use --format yaml.",
             err=True,
@@ -468,9 +468,9 @@ def validate(
         # as the SchemaRegistry doesn't preserve the original title for network schemas
         # Title extraction only — not emission; use _dump_yaml for any YAML output.
         if path.suffix.lower() == ".json":
-            import orjson
+            from cosalette._json import loads
 
-            doc = orjson.loads(path.read_bytes())
+            doc = loads(path.read_bytes())
         else:
             # A non-JSON schema only loads with PyYAML, so it is present here.
             import yaml

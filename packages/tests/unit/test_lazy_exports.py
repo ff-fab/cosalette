@@ -104,11 +104,11 @@ class TestImportCost:
     @pytest.mark.parametrize(
         ("statement", "forbidden"),
         [
-            ("import cosalette", HEAVY_MODULES | {"orjson"}),
-            # The liveness module serialises the health file through orjson.
+            ("import cosalette", HEAVY_MODULES | {"cosalette._json"}),
+            # The liveness module serialises the health file through cosalette._json.
             ("import cosalette._health._liveness", HEAVY_MODULES),
             # The cosalette-health fallback probe is stdlib-only (ADR-087).
-            ("import cosalette._health._probe", HEAVY_MODULES | {"orjson"}),
+            ("import cosalette._health._probe", HEAVY_MODULES | {"cosalette._json"}),
             # A Router-only module never loads the App it is composed into.
             ("import cosalette; cosalette.Router()", {"cosalette._app"}),
         ],

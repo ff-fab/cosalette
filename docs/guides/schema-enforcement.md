@@ -42,7 +42,7 @@ Runtime discovery builds its payloads from the app's in-memory AsyncAPI document
 only what its configuration uses (ADR-033 amendment): a YAML schema file needs
 PyYAML, and jsonschema is needed only when `x-cosalette-enforcement.on_publish` is
 `true` (default `false`). A schema file whose name ends in `.json` is parsed with
-`orjson`, a core dependency, so it never needs PyYAML; it still needs jsonschema
+the standard library `json` module, so it never needs PyYAML; it still needs jsonschema
 when `on_publish` is true. A missing dependency fails startup, before MQTT connects,
 with a dependency hint. A YAML schema with `on_publish: true` needs both packages, so
 install `cosalette[schema]`:

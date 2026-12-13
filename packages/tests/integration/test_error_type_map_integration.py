@@ -413,7 +413,7 @@ class TestFrameworkDisclosedErrors:
                 _register_sub_commands,
                 '{"command": on}',
                 "invalid_json",
-                "unexpected character",
+                "Expecting value",
                 id="InvalidJsonError",
             ),
             pytest.param(

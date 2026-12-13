@@ -1,8 +1,8 @@
 """Fuzz cosalette._json.loads — the framework-wide JSON choke-point.
 
 Oracle: arbitrary bytes must either parse or raise ``JSONDecodeError``
-(orjson enforces a C-level nesting cap, so deep payloads stay structured
-instead of raising RecursionError — the F-DP4 class, CWE-674). Any other
+(the helper enforces a 1024-level nesting cap, so deep payloads stay
+structured instead of raising RecursionError — the F-DP4 class, CWE-674). Any other
 exception is a crash.
 """
 
