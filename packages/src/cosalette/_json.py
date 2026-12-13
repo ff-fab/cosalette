@@ -253,12 +253,12 @@ def _exceeds_depth(text: str) -> bool:
         return False
     depth = 0
     for match in _DEPTH_TOKEN.finditer(text):
-        token = match.group()
-        if token in "[{":
+        lexeme = match.group()
+        if lexeme in "[{":
             depth += 1
             if depth > _MAX_DECODE_DEPTH:
                 return True
-        elif token in "]}":
+        elif lexeme in "]}":
             depth -= 1
     return False
 
