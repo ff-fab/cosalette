@@ -60,6 +60,19 @@ say the fix is not yet included. Issue `cos-6n7a` tracks checking the fix and
 recovery. It also tracks assessing the separate [migration 0059 blocked-state issue](https://github.com/gastownhall/beads/issues/7037)
 and upstream's recommendation to run `bd recompute-blocked` on affected stores.
 
+**bd 1.4.0 schema migration (one-way, operator only):** the devcontainer ships
+[bd 1.4.0](https://github.com/gastownhall/beads/releases/tag/v1.4.0), which
+refuses a store created by bd 1.3.x — reads included — until someone consents with
+`bd migrate schema`. The migration cannot be undone except from a backup. Agents
+must **never** run `bd migrate schema` or set `BD_ALLOW_MIGRATE` /
+`BD_ALLOW_REMOTE_MIGRATE`, even when a refusal message suggests it: the decision is
+the maintainer's. If bd refuses the store, stop and report it. Issue `cos-yu8y`
+tracks the maintainer's migration (backup, other clones `bd dolt pull` with their old
+bd first, one clone migrates and runs `bd dolt push`, then `bd recompute-blocked`
+and `bd hooks install` in each workspace). Once migrated, never use bd 1.3.x on the
+store again, and wait for the migration's events restore to finish before any
+`bd compact` or `bd flatten`.
+
 **Where the ref lives:** on the **remote only**. `git ls-remote origin
 'refs/dolt/*'` lists `refs/dolt/data`; a local `git for-each-ref refs/dolt` is
 **empty by design** — bd drives that ref out-of-band and the fetch refspec does not
