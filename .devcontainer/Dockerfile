@@ -77,7 +77,7 @@ RUN set -eux; \
 # renovate: datasource=deb depName=docker-ce extractVersion=^5:(?<version>.+)~debian\.13~trixie$ registryUrl=https://download.docker.com/linux/debian?suite=trixie&components=stable&binaryArch=amd64
 ARG DOCKER_VERSION=29.10.2-1
 # renovate: datasource=deb depName=containerd.io extractVersion=^(?<version>.+)~debian\.13~trixie$ registryUrl=https://download.docker.com/linux/debian?suite=trixie&components=stable&binaryArch=amd64
-ARG CONTAINERD_VERSION=2.4.2-4
+ARG CONTAINERD_VERSION=2.4.3-1
 # renovate: datasource=deb depName=docker-buildx-plugin extractVersion=^(?<version>.+)~debian\.13~trixie$ registryUrl=https://download.docker.com/linux/debian?suite=trixie&components=stable&binaryArch=amd64
 ARG BUILDX_VERSION=0.39.1-1
 # RootlessKit is pinned above Docker's bundled binary, which still links vulnerable
@@ -254,7 +254,7 @@ RUN set -eux; \
 # is macOS-only as of beads v1.0.0.
 # The official image ships the same static binary as the release tarball;
 # Renovate updates its tag and digest together (ADR-090).
-COPY --from=dolthub/dolt:2.7.9@sha256:c8682abf0c6163202eed9ef59a01e3cd8618ebfb041c2f96274ee97b7d822761 /usr/local/bin/dolt /usr/local/bin/dolt
+COPY --from=dolthub/dolt:2.8.2@sha256:3aedb905a6ec22ee957428eb54a596140db8f0216df632abb3b1a882e3c5d475 /usr/local/bin/dolt /usr/local/bin/dolt
 # Dolt stores this setting per home; configure build-time root and vscode.
 RUN dolt config --global --add versioncheck.disabled true \
     && runuser -u vscode -- env HOME=/home/vscode \
