@@ -320,7 +320,7 @@ ARG CARGO_AUDITABLE_VERSION=0.7.7
 # that release and .github/workflows/renovate-checksums.yml commits both verified
 # checksums (ADR-090).
 # renovate: datasource=github-releases depName=EmbarkStudios/cargo-deny
-ARG CARGO_DENY_VERSION=0.22.2
+ARG CARGO_DENY_VERSION=0.22.3
 ARG CARGO_DENY_SHA256_AMD64=9f831cfb5d03a5093c0810091a7bd3b5e4724a1288cbe5718d8ce8cef2590adf
 ARG CARGO_DENY_SHA256_ARM64=e35a08517fd126a360361b316af76fbbbb55e608ce765010a9b5a537851b80fd
 # Install to the vscode user's home so devcontainer feature layers (run as root
