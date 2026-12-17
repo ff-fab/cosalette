@@ -321,8 +321,8 @@ ARG CARGO_AUDITABLE_VERSION=0.7.7
 # checksums (ADR-090).
 # renovate: datasource=github-releases depName=EmbarkStudios/cargo-deny
 ARG CARGO_DENY_VERSION=0.22.3
-ARG CARGO_DENY_SHA256_AMD64=9f831cfb5d03a5093c0810091a7bd3b5e4724a1288cbe5718d8ce8cef2590adf
-ARG CARGO_DENY_SHA256_ARM64=e35a08517fd126a360361b316af76fbbbb55e608ce765010a9b5a537851b80fd
+ARG CARGO_DENY_SHA256_AMD64=f035cdae94653ba549241b4ef9e442b35649e9f7f5c1ee462381571763a9ff8c
+ARG CARGO_DENY_SHA256_ARM64=7058ed596d0c395c793f8b9da2a5f9c1701bcf80988bead0e3774b30fc15b68d
 # Install to the vscode user's home so devcontainer feature layers (run as root
 # after this layer) cannot create root-owned files inside CARGO_HOME.
 ENV RUSTUP_HOME=/home/vscode/.rustup \
