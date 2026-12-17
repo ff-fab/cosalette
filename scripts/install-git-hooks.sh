@@ -7,12 +7,14 @@
 # the pre-commit hooks both run from one hooks directory. Nothing is generated:
 # the hooks are committed, so this script only sets core.hooksPath.
 #
-# core.hooksPath is set to the absolute path of the main worktree's .beads/hooks,
-# as `bd hooks install` does, so linked worktrees (which share the repository
-# config) run the same hooks. Stale shims left in the git dir's own hooks/ folder
-# (for example bd 0.55.x shims that call the removed `bd hook` command) are
-# ignored by git once core.hooksPath is set; the script lists them so you can
-# remove them.
+# core.hooksPath is the relative path .beads/hooks. Git resolves it from the top of
+# the worktree that runs the hook, so the same repository config works in linked
+# worktrees (the hooks are tracked, so each one has them) and on the host, where the
+# bind-mounted repository has a different absolute path than in the devcontainer. An
+# absolute container path would make host git skip every hook without a warning.
+# Stale shims left in the git dir's own hooks/ folder (for example bd 0.55.x shims
+# that call the removed `bd hook` command) are ignored by git once core.hooksPath is
+# set; the script lists them so you can remove them.
 #
 # Do not run `bd hooks install` here: it rewrites the version markers in the
 # tracked hooks and dirties the tree. After a bd upgrade (cos-yu8y), the
@@ -22,12 +24,13 @@ set -euo pipefail
 
 HOOKS="pre-commit prepare-commit-msg post-checkout post-merge pre-push"
 
-main_worktree="$(git worktree list --porcelain | sed -n '1s/^worktree //p')"
-if [[ -z "$main_worktree" ]]; then
-    echo "install-git-hooks: not inside a git repository" >&2
+HOOKS_PATH=".beads/hooks"
+
+if ! worktree="$(git rev-parse --show-toplevel 2>/dev/null)"; then
+    echo "install-git-hooks: not inside a git worktree" >&2
     exit 1
 fi
-hooks_dir="$main_worktree/.beads/hooks"
+hooks_dir="$worktree/$HOOKS_PATH"
 
 missing=0
 for hook in $HOOKS; do
@@ -49,8 +52,8 @@ elif ! bd hooks run --help >/dev/null 2>&1; then
     echo "install-git-hooks: warning: $(bd version 2>/dev/null | head -n 1) has no 'bd hooks run'" >&2
 fi
 
-git config core.hooksPath "$hooks_dir"
-echo "core.hooksPath = $hooks_dir"
+git config core.hooksPath "$HOOKS_PATH"
+echo "core.hooksPath = $HOOKS_PATH"
 
 legacy_dir="$(git rev-parse --path-format=absolute --git-common-dir)/hooks"
 stale=()
