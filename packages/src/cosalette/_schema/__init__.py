@@ -505,8 +505,9 @@ class SchemaRegistry:
             operations=filtered_operations,
             component_schemas=self.component_schemas,
             device_names=filtered_device_names,
-            unreachable_consumer_channels=self.unreachable_consumer_channels
-            & filtered_channels.keys(),
+            unreachable_consumer_channels=self.unreachable_consumer_channels.intersection(
+                filtered_channels
+            ),
             topic_prefix=self.topic_prefix,
         )
 

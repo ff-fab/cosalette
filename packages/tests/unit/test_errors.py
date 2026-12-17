@@ -14,7 +14,7 @@ from __future__ import annotations
 import json
 import logging
 from dataclasses import FrozenInstanceError
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 
 import pytest
 
@@ -550,7 +550,8 @@ class TestBuildErrorPayload:
         after = datetime.now(UTC)
 
         ts = datetime.fromisoformat(payload.timestamp)
-        assert before <= ts <= after
+        assert ts.utcoffset() == timedelta(0)
+        assert before <= ts.astimezone(UTC) <= after
 
 
 # ---------------------------------------------------------------------------
