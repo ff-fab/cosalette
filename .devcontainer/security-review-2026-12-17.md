@@ -2,8 +2,8 @@
 
 This review replaces the acceptance of 13 December, which would have expired on 20
 December. Each group was judged again and has its own review date. The baseline now
-lists 227 exact findings: 163 Debian package fingerprints across 68 advisories, all
-without a fixed trixie version, and 64 embedded Go dependencies. Four are critical, 223
+lists 233 exact findings: 169 Debian package fingerprints across 74 advisories, all
+without a fixed trixie version, and 64 embedded Go dependencies. Four are critical, 229
 are high, and the secret table is empty. Any changed fingerprint or secret fails the
 gate immediately, whatever the review date says.
 
@@ -19,6 +19,11 @@ What changed since 13 December:
 
 - linux-libc-dev moved to 6.12.122-1, which removes 16 kernel rows. The remaining 23
   have new fingerprints.
+- Later the same day Trivy listed six more kernel advisories (CVE-2026-146023, 146025,
+  146151, 146163, 146212 and 146214). They affect IPv6 routing, the iSCSI and NVMe
+  targets, IPsec and MPTCP in a running kernel. The package contains no executable, so
+  they join `kernel_headers`. Debian has no trixie fix, and CISA lists none as
+  exploited.
 - bd 1.4.0 is in the image, so its compress row (CVE-2026-116591) is gone.
 - Debian lists four new advisories (sqlite3, krb5, sudo and dpkg). The vulnerable
   programs are either not installed or never run here.
@@ -32,7 +37,7 @@ changes, and that fails the gate without waiting for the review date.
 
 | Group                   | Evidence                                                                                                                                                                                                                                                                                                                           |
 | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `kernel_headers`        | 23 rows, including one critical, against linux-libc-dev 6.12.122-1. The package contains only C headers and documentation. Host exposure stays with cos-dam4.                                                                                                                                                                      |
+| `kernel_headers`        | 29 rows, including one critical, against linux-libc-dev 6.12.122-1. The package contains only C headers and documentation. Host exposure stays with cos-dam4.                                                                                                                                                                      |
 | `sshd_only`             | Four OpenSSH advisories that cover sshd. Only openssh-client is installed.                                                                                                                                                                                                                                                         |
 | `absent_components`     | systemd-homed (CVE-2026-16742), tpm2daemon (CVE-2026-24882) and the libxml2 Python bindings (CVE-2026-74860) are not installed. New: the `.recover` command injection needs the sqlite3 shell (CVE-2026-119586), and the stack exhaustion needs a Kerberos KDC (CVE-2026-137717). The image has only the shared libraries of both. |
 | `no_privilege_boundary` | Five util-linux and libacl local privilege-escalation advisories (53 rows). The only interactive user, vscode, already has passwordless sudo.                                                                                                                                                                                      |
@@ -67,7 +72,7 @@ weekly interval stays because hostile input can reach the code.
 Fixed builds exist only for two tools:
 
 - Dolt 2.8.4 (15 December) removes the compress, x/net and gRPC rows but still uses Go
-  1.27.3. The 2.8.1 update in #609 embeds the same versions as 2.7.9.
+  1.27.3. The 2.8.2 update in #609 embeds the same versions as 2.7.9.
 - Syft 1.58.0 (16 December) is built with Go 1.27.5 and drops the ar reader row. Two
   x/net rows remain.
 
