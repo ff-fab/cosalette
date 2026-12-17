@@ -60,6 +60,12 @@ debian	HIGH	CVE-2026-139738	linux-libc-dev	6.12.122-1	-	kernel_headers
 debian	HIGH	CVE-2026-139795	linux-libc-dev	6.12.122-1	-	kernel_headers
 debian	HIGH	CVE-2026-142930	linux-libc-dev	6.12.122-1	-	kernel_headers
 debian	HIGH	CVE-2026-143400	linux-libc-dev	6.12.122-1	-	kernel_headers
+debian	HIGH	CVE-2026-146023	linux-libc-dev	6.12.122-1	-	kernel_headers
+debian	HIGH	CVE-2026-146025	linux-libc-dev	6.12.122-1	-	kernel_headers
+debian	HIGH	CVE-2026-146151	linux-libc-dev	6.12.122-1	-	kernel_headers
+debian	HIGH	CVE-2026-146163	linux-libc-dev	6.12.122-1	-	kernel_headers
+debian	HIGH	CVE-2026-146212	linux-libc-dev	6.12.122-1	-	kernel_headers
+debian	HIGH	CVE-2026-146214	linux-libc-dev	6.12.122-1	-	kernel_headers
 debian	HIGH	CVE-2026-150135	sudo	1.9.16p2-3+deb13u5	-	unused_cli_paths
 debian	HIGH	CVE-2026-16742	libsystemd0	257.13-1~deb13u1	-	absent_components
 debian	HIGH	CVE-2026-16742	libudev1	257.13-1~deb13u1	-	absent_components
