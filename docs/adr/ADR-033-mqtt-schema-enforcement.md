@@ -9,7 +9,7 @@ tags: [mqtt, architecture, cli, dependencies, security]
 
 ## Status
 
-Accepted **Date:** 2026-04-09 | Amended **Date:** 2026-10-09 | Amended **Date:** 2026-10-10
+Accepted **Date:** 2026-04-09 | Amended **Date:** 2026-10-09 | Amended **Date:** 2026-10-10 | Amended **Date:** 2026-12-13
 
 ## Context
 
@@ -182,3 +182,8 @@ The message is printed once, and only when a dependency is missing; other schema
 
 - `dump` has two output formats to keep consistent; JSON cannot represent NaN or Infinity and requires string keys, which YAML output does not.
 - Which schema CLI commands work in a slim image now depends on the schema file format and the chosen output format, so the docs must explain it.
+
+## Amendment (2026-12-13) — Minor
+
+!!! note "Editorial note (2026-12-13)"
+    Where this ADR says a `.json` schema file is parsed with orjson, read `cosalette._json.loads`. Since ADR-092 that function uses the standard library `json`, and orjson is no longer a dependency. The rule is unchanged: a `.json` schema file needs no PyYAML.

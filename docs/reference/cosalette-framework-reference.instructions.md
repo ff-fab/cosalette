@@ -962,4 +962,4 @@ def register_callback(self, callback):
 - **Sub-entity availability** not tracked by `HealthReporter`
 - **Reserved sub-entity names**: state, set, availability, status, error, config, attributes, json_attributes, diagnostic, firmware
 - **Signal filters** require Rust extension (abi3 wheel) — no Python fallback since 0.2.0
-- **JSON** uses the stdlib `json` module behind `cosalette._json`; orjson was a dependency from 0.2.0 until it was removed for PYSEC-2026-4403..4406
+- **JSON** uses the stdlib `json` module behind `cosalette._json`; orjson was a dependency from 0.2.0 until it was removed for PYSEC-2026-4403..4406 (ADR-092)

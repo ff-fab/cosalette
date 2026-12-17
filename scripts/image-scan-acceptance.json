@@ -4,53 +4,53 @@
   "groups": {
     "kernel_headers": {
       "owner": "cos-nxu6",
-      "expires": "2026-12-20",
-      "reason": "linux-libc-dev ships only userspace ABI headers and documentation, with no executable code in the image. The CI runner executes its own Azure kernel. Track host applicability separately under cos-dam4. See .devcontainer/security-review-2026-12-13.md."
+      "expires": "2027-01-17",
+      "reason": "linux-libc-dev ships only userspace ABI headers and documentation, with no executable code in the image. The CI runner executes its own Azure kernel. Track host applicability separately under cos-dam4. Any new header package version changes the fingerprints and is reviewed then. See .devcontainer/security-review-2026-12-17.md."
     },
     "sshd_only": {
       "owner": "cos-nxu6",
-      "expires": "2026-12-20",
-      "reason": "The advisories affect sshd only. The image installs openssh-client without openssh-server, so no sshd binary exists. See .devcontainer/security-review-2026-12-13.md."
+      "expires": "2027-01-17",
+      "reason": "The advisories affect sshd only. The image installs openssh-client without openssh-server, so no sshd binary exists. See .devcontainer/security-review-2026-12-17.md."
     },
     "absent_components": {
       "owner": "cos-nxu6",
-      "expires": "2026-12-20",
-      "reason": "The vulnerable components are not installed. systemd-homed is missing (only libsystemd0 and libudev1 are present), GnuPG has no tpm2daemon, and libxml2 has no Python bindings. See .devcontainer/security-review-2026-12-13.md."
+      "expires": "2027-01-17",
+      "reason": "The vulnerable components are not installed: systemd-homed, GnuPG's tpm2daemon, the libxml2 Python bindings, the sqlite3 command-line shell and the Kerberos KDC. Only the shared libraries built from the same source packages are present. See .devcontainer/security-review-2026-12-17.md."
     },
     "no_privilege_boundary": {
       "owner": "cos-nxu6",
-      "expires": "2026-12-20",
-      "reason": "Local privilege escalation in util-linux mount and nsenter helpers and libacl path functions. The only interactive user already has passwordless sudo, so these paths cross no privilege boundary. See .devcontainer/security-review-2026-12-13.md."
+      "expires": "2027-01-17",
+      "reason": "Local privilege escalation in util-linux mount and nsenter helpers and libacl path functions. The only interactive user already has passwordless sudo, so these paths cross no privilege boundary. See .devcontainer/security-review-2026-12-17.md."
     },
     "unused_cli_paths": {
       "owner": "cos-nxu6",
-      "expires": "2026-12-20",
-      "reason": "The flaws are in the fzf-tmux wrapper script and the infocmp program, not in the libraries. No repository script, task or hook runs either program, and both take their input from the local user. See .devcontainer/security-review-2026-12-13.md."
+      "expires": "2027-01-17",
+      "reason": "The flaws are in programs that are installed but that no repository script, task, hook or service runs: fzf-tmux, infocmp, sudo_logsrvd and dpkg-source. Do not start sudo_logsrvd, and do not unpack untrusted Debian source packages in the container. See .devcontainer/security-review-2026-12-17.md."
     },
     "ssh_client": {
       "owner": "cos-nxu6",
-      "expires": "2026-12-20",
-      "reason": "Residual client risk on remote connections: a server can trigger the rekey use-after-free, and command-line usernames can inject commands. Connect only to trusted SSH endpoints and use fixed usernames. See .devcontainer/security-review-2026-12-13.md."
+      "expires": "2026-12-24",
+      "reason": "Includes critical CVE-2026-60002. Residual client risk on remote connections: a server can trigger the rekey use-after-free, and command-line usernames can inject commands. Debian still offers no trixie fix. Connect only to trusted SSH endpoints and use fixed usernames. See .devcontainer/security-review-2026-12-17.md."
     },
     "parsers": {
       "owner": "cos-nxu6",
-      "expires": "2026-12-20",
-      "reason": "Residual memory-safety and denial-of-service risk in XML, SQLite and Perl tar processing. Restrict inputs to trusted project artifacts for privileged jobs, and keep privileged jobs away from external XML and DTDs. See .devcontainer/security-review-2026-12-13.md."
+      "expires": "2026-12-24",
+      "reason": "Includes critical CVE-2026-6653. Residual memory-safety and denial-of-service risk in XML, SQLite and Perl tar processing. Debian still offers no trixie fix. Restrict inputs to trusted project artifacts for privileged jobs, and keep privileged jobs away from external XML and DTDs. See .devcontainer/security-review-2026-12-17.md."
     },
     "repository_network": {
       "owner": "cos-nxu6",
-      "expires": "2026-12-20",
-      "reason": "Git operations on contributor data and curl or wget transfers are exposed. Perform these operations on disposable runners without release credentials. Privileged automation must use trusted sources and explicit HTTPS endpoints. See .devcontainer/security-review-2026-12-13.md."
+      "expires": "2026-12-30",
+      "reason": "Git operations on contributor data and curl or wget transfers are exposed, with no trixie fix, no known exploitation and low exploit prediction scores. Perform these operations on disposable runners without release credentials. Privileged automation must use trusted sources and explicit HTTPS endpoints. See .devcontainer/security-review-2026-12-17.md."
     },
     "local_tools": {
       "owner": "cos-nxu6",
-      "expires": "2026-12-20",
-      "reason": "Residual risk in X11 client libraries and libslirp guest networking. Avoid untrusted X servers and untrusted VM networking. See .devcontainer/security-review-2026-12-13.md."
+      "expires": "2026-12-30",
+      "reason": "Residual risk in X11 client libraries and libslirp guest networking, with no trixie fix and no known exploitation. Avoid untrusted X servers and untrusted VM networking. See .devcontainer/security-review-2026-12-17.md."
     },
     "go_tools": {
       "owner": "cos-nxu6",
-      "expires": "2026-12-20",
-      "reason": "Eight fingerprints in the Buildx, Dolt, bd and Syft executables. Use trusted build contexts, archives and Dolt remotes in privileged jobs, and keep database listeners private. bd 1.4.0 fixes its row but waits on the cos-yu8y migration. Rebuild and scan patched tool releases as they become available. See .devcontainer/security-review-2026-12-13.md."
+      "expires": "2026-12-30",
+      "reason": "Embedded Go dependencies in the RootlessKit, Buildx, Dolt, bd, Syft and Task executables. Dolt 2.8.4 and Syft 1.58.0 fix most of their rows and clear the 7-day release-age wait on 22 and 23 December, so Renovate can propose both on Monday 28 December. The other tools have no fixed release. Use trusted build contexts, archives, registries and Dolt remotes in privileged jobs, keep listeners private, and configure no https:// proxy. See .devcontainer/security-review-2026-12-17.md."
     }
   }
 }

@@ -11,6 +11,15 @@
 # on the default branch. The PR's Dockerfile is fetched through the API and only
 # read as data; nothing from the PR branch is checked out or executed.
 #
+# Repository setting required: since GitHub enforced its default policy for
+# public repositories (December 2026), pull_request_target only runs where an
+# Actions event policy allows it. Without one every run ends in startup_failure
+# ("GitHub restricts `pull_request_target` on public repositories by default").
+# Settings > Actions > Policies needs an active policy that targets this file and
+# .github/workflows/docs.yml and allows pull_request_target plus the other
+# events those two files use (pull_request, push). See
+# https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target
+#
 # The commit is made with the release GitHub App token (contents: write on
 # this repository only), because a GITHUB_TOKEN push would not trigger the
 # DevContainer Build. renovate.json lists the App's bot e-mail in

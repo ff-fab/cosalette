@@ -19,7 +19,9 @@ on:
       - 'scripts/check-image-scan-policy.sh'
       - 'scripts/image-scan-acceptance.json'
       - 'scripts/image-scan-baseline.tsv'
+      - 'scripts/install-git-hooks.sh'
       - 'scripts/tests/image-scan-policy.sh'
+      - 'scripts/tests/install-git-hooks.sh'
       - 'scripts/qa-task.sh'
       - 'scripts/host-kernel-inventory.sh'
       - 'scripts/kernel-advisory-subsystems.tsv'
@@ -71,6 +73,7 @@ jobs:
           bash .devcontainer/tests/credential-helpers.sh
           bash .devcontainer/tests/rootless-runtime.sh
           bash .devcontainer/tests/codex-home.sh
+          bash scripts/tests/install-git-hooks.sh
 
       - name: Test image scan policy
         run: bash scripts/tests/image-scan-policy.sh

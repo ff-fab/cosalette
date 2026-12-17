@@ -272,7 +272,7 @@ commands, streams, periodic, adapters), omitting empty sections. Booleans are
 rendered as ✓/— and missing values as —.
 
 `format_registry_json` delegates to `cosalette._json.dumps_pretty` (stdlib `json`,
-two-space indentation, literal UTF-8), consistent with [ADR-021](../adr/ADR-021-json-serialization.md).
+two-space indentation, literal UTF-8), consistent with [ADR-092](../adr/ADR-092-standard-library-json-backend-behind-cosalette-json.md).
 
 ## Introspection Accessors
 

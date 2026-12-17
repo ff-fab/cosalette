@@ -9,7 +9,7 @@ tags: [security, dependencies, release]
 
 ## Status
 
-Accepted **Date:** 2026-10-10 | Amended **Date:** 2026-10-10
+Accepted **Date:** 2026-10-10 | Amended **Date:** 2026-10-10 | Amended **Date:** 2026-12-13
 
 ## Context
 
@@ -128,3 +128,8 @@ A `renovate.json` rule sets `minimumReleaseAgeBehaviour: timestamp-optional` for
 ### Additional Negative Consequences
 
 - Images on ghcr.io and mcr.microsoft.com lose the 7-day release-age delay, so a release that is pulled or compromised soon after publication can reach a PR on the next scheduled run. Tag+digest pinning, human review, the DevContainer Build and the Trivy scan remain the gate
+
+## Amendment (2026-12-13) — Minor
+
+!!! note "Editorial note (2026-12-13)"
+    Since early December 2026 GitHub has enforced a default policy that blocks `pull_request_target` in public repositories. A repository Actions event policy must allow the event, or the hash-writing workflow ends in `startup_failure` before any job starts (from 2026-12-04, cos-6a21). The policy is a repository setting (Settings > Actions > Policies), not workflow YAML. The required policy is documented in the header of `.github/workflows/renovate-checksums.yml`. The trust boundary of this decision is unchanged.

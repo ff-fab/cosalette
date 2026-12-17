@@ -197,6 +197,11 @@ tasks:
       - bd dolt pull
       - echo "✓ Pulled beads Dolt DB from the remote"
 
+  hooks:install:
+    desc: Point git at the tracked beads + pre-commit hooks in .beads/hooks (core.hooksPath)
+    cmds:
+      - bash scripts/install-git-hooks.sh
+
   beads:check:
     desc: Warn if an open/in_progress issue is referenced by work already merged to main
     silent: true
@@ -223,6 +228,7 @@ tasks:
       - bash .devcontainer/tests/credential-helpers.sh
       - bash .devcontainer/tests/rootless-runtime.sh
       - bash .devcontainer/tests/codex-home.sh
+      - bash scripts/tests/install-git-hooks.sh
 
   test:security:docker:policy:
     desc: Test the devcontainer image scan acceptance gate

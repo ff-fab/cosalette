@@ -30,8 +30,11 @@ Copilot formats; other hosts read the agent files as plain instructions.
 ## Issue Tracking
 
 This project uses **bd (beads)** for issue tracking. Run `bd prime` for workflow
-context. Git hooks are already installed and tracked in `.beads/hooks/` — do **not** run
-`bd hooks install`, which rewrites them and trips the pre-push dirty check.
+context. Git hooks are tracked in `.beads/hooks/`: they run bd and chain to pre-commit.
+The devcontainer points `core.hooksPath` at them; if git still runs old shims from
+`.git/hooks/` (for example an error about `bd hook`), run `task hooks:install`. Do
+**not** run `bd hooks install`, which rewrites the tracked hooks and trips the pre-push
+dirty check.
 
 **Quick reference:**
 

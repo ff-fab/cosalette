@@ -69,7 +69,9 @@ must **never** run `bd migrate schema` or set `BD_ALLOW_MIGRATE` /
 the maintainer's. If bd refuses the store, stop and report it. Issue `cos-yu8y`
 tracks the maintainer's migration (backup, other clones `bd dolt pull` with their old
 bd first, one clone migrates and runs `bd dolt push`, then `bd recompute-blocked`
-and `bd hooks install` in each workspace). Once migrated, never use bd 1.3.x on the
+and `bd hooks install` in each workspace; with `core.hooksPath` set by
+`task hooks:install`, that rewrites only the beads section of `.beads/hooks/*`, and
+the changed markers are committed once). Once migrated, never use bd 1.3.x on the
 store again, and wait for the migration's events restore to finish before any
 `bd compact` or `bd flatten`.
 

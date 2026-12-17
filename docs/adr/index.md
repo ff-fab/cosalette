@@ -33,7 +33,7 @@ rationale, and consequences.
 | [ADR-018](ADR-018-coalescing-groups.md) | Telemetry Coalescing Groups | Accepted | 2026-03-03 |
 | [ADR-019](ADR-019-scoped-name-uniqueness.md) | Scoped Name Uniqueness | Accepted | 2026-03-04 |
 | [ADR-020](ADR-020-deferred-interval-resolution.md) | Deferred Interval Resolution | Accepted | 2026-03-04 |
-| [ADR-021](ADR-021-json-serialization.md) | JSON Serialisation | Accepted | 2026-03-07 |
+| [ADR-021](ADR-021-json-serialization.md) | JSON Serialisation | Superseded by ADR-092 | 2026-03-07 |
 | [ADR-022](ADR-022-rust-only-signal-filters.md) | Rust-Only Signal Filters | Accepted | 2026-03-09 |
 | [ADR-023](ADR-023-on-configure-lifecycle-phase.md) | `on_configure` Lifecycle Phase and Dict-Name Device Registration | Accepted | 2026-03-31 |
 | [ADR-024](ADR-024-telemetry-retry-backoff.md) | Telemetry Retry with Configurable Backoff | Accepted | 2026-03-31 |
@@ -104,3 +104,4 @@ rationale, and consequences.
 | [ADR-089](ADR-089-opt-in-instance-identity-for-ha-discovery-and-openhab-output.md) | Opt-in instance identity for HA discovery and openHAB output | Accepted | 2026-10-05 |
 | [ADR-090](ADR-090-keep-devcontainer-tool-checksums-current-under-renovate.md) | Keep devcontainer tool checksums current under Renovate | Accepted | 2026-10-10 |
 | [ADR-091](ADR-091-labelling-only-error-type-map-and-secure-by-default-message-disclosure.md) | Labelling-Only Error Type Map and Secure-by-Default Message Disclosure | Accepted | 2026-10-12 |
+| [ADR-092](ADR-092-standard-library-json-backend-behind-cosalette-json.md) | Standard-Library JSON Backend Behind cosalette._json | Accepted | 2026-12-13 |

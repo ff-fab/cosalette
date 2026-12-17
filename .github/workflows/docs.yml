@@ -2,7 +2,9 @@
 #
 # On pull requests (docs changed):  builds with PR channel flags → deploys preview
 # On pull requests (no docs change): changes job skips build; docs-gate still passes
-# On PR close:       tears down the surge.sh preview
+# On PR close:       tears down the surge.sh preview (pull_request_target; it needs
+#                    a repository Actions event policy that allows that event, see
+#                    the header of renovate-checksums.yml)
 # On push to main:   builds → deploys to cosalette-main.surge.sh via surge.sh
 #
 # Build runs inside the devcontainer (same as CI) using `task docs:build`.

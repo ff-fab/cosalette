@@ -29,14 +29,33 @@ def _get_version() -> str:
         return "unknown"
 
 
+def _is_git_marker(marker: Path) -> bool:
+    """Return True if *marker* is a ``.git`` entry that git itself would accept.
+
+    A repository has a ``.git`` directory holding ``HEAD``; a linked worktree or
+    submodule has a ``.git`` file whose first line is ``gitdir: <path>``.  A bare
+    or empty ``.git`` directory (left behind by a tool or a test) is not a
+    repository, so it must not capture the upward search.
+    """
+    if marker.is_dir():
+        return (marker / "HEAD").is_file()
+    if marker.is_file():
+        try:
+            with marker.open("rb") as handle:
+                return handle.read(8) == b"gitdir: "
+        except OSError:
+            return False
+    return False
+
+
 def _find_repo_root() -> Path:
-    """Walk up from cwd to find the repository root (.git marker).
+    """Walk up from cwd to find the repository root (a valid .git marker).
 
     Falls back to cwd if no .git directory or file is found.
     """
     current = Path.cwd().resolve()
     for parent in [current, *current.parents]:
-        if (parent / ".git").exists():
+        if _is_git_marker(parent / ".git"):
             return parent
     return Path.cwd()
 

@@ -47,14 +47,20 @@ ensure_git_repo
 cd /workspace
 if [ -f ".pre-commit-config.yaml" ]; then
     echo "🪝 Installing pre-commit hook environments..."
-    # Beads owns core.hooksPath (.beads/hooks/) and chains to pre-commit there,
-    # so we only need to download hook environments — not install git shims.
+    # The tracked hooks in .beads/hooks/ run bd and chain to pre-commit, so we
+    # only download hook environments here, not pre-commit's own git shims.
     if uv run --group dev pre-commit install-hooks; then
         echo "✅ Pre-commit hook environments installed successfully"
     else
         echo "⚠️  pre-commit install-hooks had issues, but continuing..."
     fi
 fi
+
+# Point git at .beads/hooks/. Nothing else sets core.hooksPath on a fresh clone
+# (`bd init --skip-hooks` below only runs without .beads/), and without it git
+# falls back to whatever shims sit in .git/hooks/.
+echo "🪝 Pointing git at the tracked hooks..."
+bash scripts/install-git-hooks.sh || echo "⚠️  Git hook setup had issues, continuing..."
 
 # Install beads MCP server for Copilot integration (Python-based)
 echo "🔮 Installing beads MCP server..."
