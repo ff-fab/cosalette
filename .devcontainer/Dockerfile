@@ -77,7 +77,7 @@ RUN set -eux; \
 # renovate: datasource=deb depName=docker-ce extractVersion=^5:(?<version>.+)~debian\.13~trixie$ registryUrl=https://download.docker.com/linux/debian?suite=trixie&components=stable&binaryArch=amd64
 ARG DOCKER_VERSION=29.10.2-1
 # renovate: datasource=deb depName=containerd.io extractVersion=^(?<version>.+)~debian\.13~trixie$ registryUrl=https://download.docker.com/linux/debian?suite=trixie&components=stable&binaryArch=amd64
-ARG CONTAINERD_VERSION=2.4.2-4
+ARG CONTAINERD_VERSION=2.4.3-1
 # renovate: datasource=deb depName=docker-buildx-plugin extractVersion=^(?<version>.+)~debian\.13~trixie$ registryUrl=https://download.docker.com/linux/debian?suite=trixie&components=stable&binaryArch=amd64
 ARG BUILDX_VERSION=0.39.1-1
 # RootlessKit is pinned above Docker's bundled binary, which still links vulnerable
@@ -254,7 +254,7 @@ RUN set -eux; \
 # is macOS-only as of beads v1.0.0.
 # The official image ships the same static binary as the release tarball;
 # Renovate updates its tag and digest together (ADR-090).
-COPY --from=dolthub/dolt:2.7.9@sha256:c8682abf0c6163202eed9ef59a01e3cd8618ebfb041c2f96274ee97b7d822761 /usr/local/bin/dolt /usr/local/bin/dolt
+COPY --from=dolthub/dolt:2.8.2@sha256:3aedb905a6ec22ee957428eb54a596140db8f0216df632abb3b1a882e3c5d475 /usr/local/bin/dolt /usr/local/bin/dolt
 # Dolt stores this setting per home; configure build-time root and vscode.
 RUN dolt config --global --add versioncheck.disabled true \
     && runuser -u vscode -- env HOME=/home/vscode \
@@ -320,9 +320,9 @@ ARG CARGO_AUDITABLE_VERSION=0.7.7
 # that release and .github/workflows/renovate-checksums.yml commits both verified
 # checksums (ADR-090).
 # renovate: datasource=github-releases depName=EmbarkStudios/cargo-deny
-ARG CARGO_DENY_VERSION=0.22.2
-ARG CARGO_DENY_SHA256_AMD64=9f831cfb5d03a5093c0810091a7bd3b5e4724a1288cbe5718d8ce8cef2590adf
-ARG CARGO_DENY_SHA256_ARM64=e35a08517fd126a360361b316af76fbbbb55e608ce765010a9b5a537851b80fd
+ARG CARGO_DENY_VERSION=0.22.3
+ARG CARGO_DENY_SHA256_AMD64=f035cdae94653ba549241b4ef9e442b35649e9f7f5c1ee462381571763a9ff8c
+ARG CARGO_DENY_SHA256_ARM64=7058ed596d0c395c793f8b9da2a5f9c1701bcf80988bead0e3774b30fc15b68d
 # Install to the vscode user's home so devcontainer feature layers (run as root
 # after this layer) cannot create root-owned files inside CARGO_HOME.
 ENV RUSTUP_HOME=/home/vscode/.rustup \
@@ -397,9 +397,9 @@ RUN set -eux; \
 # Renovate's checksum workflow verifies both architectures against Anthropic's
 # versioned manifest before refreshing these ARGs.
 # renovate: datasource=npm depName=@anthropic-ai/claude-code
-ARG CLAUDE_CODE_VERSION=2.1.337
-ARG CLAUDE_CODE_SHA256_AMD64=e102f5752019657477a0f39f9c8eed2bab7bf99e6adbbe4be10f939a8990e282
-ARG CLAUDE_CODE_SHA256_ARM64=1159d8c5981163c3c988f8f543f0314ae2decee19d9c97926bad203ce93fb5ca
+ARG CLAUDE_CODE_VERSION=2.1.341
+ARG CLAUDE_CODE_SHA256_AMD64=7ed575937424744e244f16560d71438c1f4e77f3d1487b24d153d2750eb4baaa
+ARG CLAUDE_CODE_SHA256_ARM64=b406fb810df10643416b6699bcab0c64a4bb6c7a766b5c09a591ae0f7d3f6b91
 # Claude Code is a local/interactive dev tool only — CI never invokes `claude`.
 # Default to installing it (local devcontainer builds via VS Code / `devcontainer
 # up` get it out of the box); the CI devcontainer-build workflows set
