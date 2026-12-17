@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.12.2](https://github.com/ff-fab/cosalette/compare/v0.12.2...v0.12.2) (2026-12-17)
+
+
+### Bug Fixes
+
+* **cli:** ignore an empty .git when finding the repo root ([4c0805b](https://github.com/ff-fab/cosalette/commit/4c0805b6645145de8879971459123e184e342df5))
+* **deps:** bump serde_json to 1.0.157 (RUSTSEC-2026-0649/0650/0659) ([d765a53](https://github.com/ff-fab/cosalette/commit/d765a53a6f178689c97dd9ac57fa93485d9bf938))
+* **devcontainer:** set core.hooksPath to the tracked beads hooks ([4c0805b](https://github.com/ff-fab/cosalette/commit/4c0805b6645145de8879971459123e184e342df5))
+* **devcontainer:** update beads to v1.4.0 for patched archive dependency ([9512aad](https://github.com/ff-fab/cosalette/commit/9512aadb7cf4438bf54a17160cb0989c2855ccf5))
+* **security:** reassess devcontainer scan acceptances ([4c0805b](https://github.com/ff-fab/cosalette/commit/4c0805b6645145de8879971459123e184e342df5))
+* **security:** replace orjson with stdlib json and renew devcontainer scan acceptance (cos-eg82) ([d765a53](https://github.com/ff-fab/cosalette/commit/d765a53a6f178689c97dd9ac57fa93485d9bf938))
+
 ## [0.12.2](https://github.com/ff-fab/cosalette/compare/v0.12.1...v0.12.2) (2026-11-22)
 
 
