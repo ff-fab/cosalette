@@ -334,6 +334,18 @@ tasks:
       - uv run ruff check --fix {{.PKG}}/src/ {{.PKG}}/tests/
       - uv run ruff format {{.PKG}}/src/ {{.PKG}}/tests/
 
+  lint:lock:
+    desc: Fail if uv.lock is out of date with pyproject.toml (does not rewrite it)
+    cmds:
+      - uv lock --check
+
+  lint:prettier:
+    desc: Check JS/TS/JSON/Markdown/YAML formatting with the Prettier pre-commit hook
+    cmds:
+      # --locked: fail on uv.lock drift and run the locked pre-commit/nodeenv.
+      # Fails (and shows the diff) when the hook would reformat any tracked file.
+      - uv run --locked pre-commit run prettier --all-files --show-diff-on-failure
+
   typecheck:
     desc: Run type checking (ty)
     cmds:
@@ -643,8 +655,18 @@ tasks:
   ci:lint:
     desc: CI lint task (strict)
     cmds:
+      - task: lint:lock
       - uv run ruff check {{.PKG}}/src/ {{.PKG}}/tests/
       - uv run ruff format --check {{.PKG}}/src/ {{.PKG}}/tests/
       - uv run ty check
       - bash scripts/qa-task.sh rust:fmt
       - bash scripts/qa-task.sh rust:clippy
+
+  ci:prettier:
+    desc: CI Prettier check (sync the venv from uv.lock, then run the hook)
+    cmds:
+      # Same flags as .devcontainer/post-create.sh: --locked fails on uv.lock
+      # drift instead of re-resolving, and the hook runs with the locked
+      # pre-commit and nodeenv versions.
+      - uv sync --locked --all-groups --all-extras
+      - task: lint:prettier
