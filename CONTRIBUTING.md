@@ -138,6 +138,7 @@ task test:unit         # Run unit tests only
 task lint              # Lint all code (Ruff check + format)
 task lint:fix          # Auto-fix lint issues
 task lint:prettier     # Prettier check (JS, TS, JSON, Markdown, YAML)
+task lint:lock         # Fail if uv.lock is out of date with pyproject.toml
 task typecheck         # Type check (ty strict)
 task check             # Run all checks (lint + typecheck + test)
 task pre-pr            # Full pre-PR quality gate
@@ -320,6 +321,10 @@ cosalette/
 - **Prettier in CI**: the `Prettier` job (`task ci:prettier`) syncs the venv from
   `uv.lock` (`uv sync --locked`) and runs the Prettier hook on all tracked files. It
   runs whenever a JS, TS, JSON, Markdown or YAML file changes, docs-only PRs included.
+- **Lockfile**: `uv.lock` is the single source of truth. The Lint job runs
+  `task lint:lock` (`uv lock --check`) and fails when `uv.lock` is out of date with
+  `pyproject.toml`; devcontainer setup syncs with `uv sync --locked` and never rewrites
+  it. After changing dependencies, run `uv lock` and commit `uv.lock`.
 
 All tools are **auto-configured in DevContainer** via `.devcontainer/devcontainer.json`.
 Format on save is enabled by default.
