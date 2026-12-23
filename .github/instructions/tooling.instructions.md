@@ -25,6 +25,7 @@ Run `task --list` to see all available tasks. Key tasks for development:
 | Run tests with coverage       | `task test:cov`                                |
 | Lint (ruff check + format)    | `task lint`                                    |
 | Fix lint issues               | `task lint:fix`                                |
+| Prettier check (MD/YAML/JSON) | `task lint:prettier`                           |
 | Type check (ty)               | `task typecheck`                               |
 | All checks (lint+type+test)   | `task check`                                   |
 | Complexity (all gates)        | `task complexity`                              |

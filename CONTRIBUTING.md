@@ -137,6 +137,7 @@ task test              # Run all tests (unit + integration + coverage)
 task test:unit         # Run unit tests only
 task lint              # Lint all code (Ruff check + format)
 task lint:fix          # Auto-fix lint issues
+task lint:prettier     # Prettier check (JS, TS, JSON, Markdown, YAML)
 task typecheck         # Type check (ty strict)
 task check             # Run all checks (lint + typecheck + test)
 task pre-pr            # Full pre-PR quality gate
@@ -178,11 +179,11 @@ task test:integration:full  # All integration tests including MQTT
 
 ### CI job architecture
 
-All code CI jobs (lint, unit, integration, complexity) run inside the DevContainer via
-`.github/actions/devcontainer-run`. This keeps Python 3.14, Rust/maturin, and uv
-versions identical between local development and CI, with a single toolchain source of
-truth. `docs.yml` also runs inside the DevContainer (Docker login + Buildx +
-devcontainers/ci) to use the same build toolchain. Only `codeql` and
+All code CI jobs (lint, prettier, unit, integration, complexity) run inside the
+DevContainer via `.github/actions/devcontainer-run`. This keeps Python 3.14,
+Rust/maturin, and uv versions identical between local development and CI, with a single
+toolchain source of truth. `docs.yml` also runs inside the DevContainer (Docker login +
+Buildx + devcontainers/ci) to use the same build toolchain. Only `codeql` and
 `dependency-submission` run on bare runners.
 
 Fast gates do not require Docker at the command level: `task test` and
@@ -315,7 +316,10 @@ cosalette/
 - **Type checking**: [ty](https://github.com/astral-sh/ty) (strict mode)
 - **Testing**: [pytest](https://docs.pytest.org/) with pytest-asyncio
 - **Coverage**: ≥80% threshold (lines and branches)
-- **Pre-commit**: EditorConfig, trailing whitespace, codespell, Ruff, ty
+- **Pre-commit**: EditorConfig, trailing whitespace, codespell, Prettier, Ruff, ty
+- **Prettier in CI**: the `Prettier` job (`task ci:prettier`) syncs the venv from
+  `uv.lock` (`uv sync --locked`) and runs the Prettier hook on all tracked files. It
+  runs whenever a JS, TS, JSON, Markdown or YAML file changes, docs-only PRs included.
 
 All tools are **auto-configured in DevContainer** via `.devcontainer/devcontainer.json`.
 Format on save is enabled by default.

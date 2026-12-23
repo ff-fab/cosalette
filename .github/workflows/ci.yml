@@ -30,6 +30,7 @@ jobs:
       pull-requests: read
     outputs:
       src: ${{ steps.decide.outputs.src }}
+      prettier: ${{ steps.decide.outputs.prettier }}
       codeql-languages: ${{ steps.decide.outputs.codeql-languages }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -46,6 +47,14 @@ jobs:
               - '!*.md'
               - '!LICENSE'
               - '!zensical.toml'
+            # Files the Prettier hook formats, plus its config and the lock
+            # that pins pre-commit/nodeenv. Separate from src because src
+            # ignores root Markdown, which Prettier does check.
+            prettier:
+              - '**/*.{js,jsx,mjs,cjs,ts,tsx,json,md,yml,yaml}'
+              - '.prettierrc.json'
+              - '.prettierignore'
+              - 'uv.lock'
             workflows:
               - '.github/workflows/**'
               - '.github/actions/**'
@@ -60,16 +69,19 @@ jobs:
           ACTOR: ${{ github.actor }}
           HEAD_REF: ${{ github.head_ref }}
           SRC_CHANGED: ${{ steps.filter.outputs.src }}
+          PRETTIER_CHANGED: ${{ steps.filter.outputs.prettier }}
           WORKFLOWS_CHANGED: ${{ steps.filter.outputs.workflows }}
         run: |
           if [[ "$ACTOR" == "ff-fab-release-bot[bot]" ]] && \
              [[ "$HEAD_REF" == release-please--* ]]; then
             echo "src=false" >> "$GITHUB_OUTPUT"
+            echo "prettier=false" >> "$GITHUB_OUTPUT"
             echo "codeql-languages=[]" >> "$GITHUB_OUTPUT"
             echo "Release-please PR — skipping heavy CI (already ran on main)"
             exit 0
           fi
           echo "src=$SRC_CHANGED" >> "$GITHUB_OUTPUT"
+          echo "prettier=$PRETTIER_CHANGED" >> "$GITHUB_OUTPUT"
 
           # CodeQL matrix: python whenever source checks run, actions only
           # when workflow or composite-action files changed.
@@ -92,6 +104,25 @@ jobs:
       - uses: ./.github/actions/devcontainer-run
         with:
           run-cmd: task ci:lint
+          token: ${{ secrets.GITHUB_TOKEN }}
+          dockerhub-username: ${{ secrets.DOCKERHUB_USERNAME }}
+          dockerhub-token: ${{ secrets.DOCKERHUB_TOKEN }}
+
+  # Own job (not a Lint step) so Markdown/YAML/JSON-only PRs, which skip the
+  # src-gated jobs, still get checked. devcontainer-run restores and saves the
+  # pre-commit cache (PRE_COMMIT_HOME), so the hook's node env is reused.
+  prettier:
+    name: 'Prettier'
+    needs: changes
+    if: needs.changes.outputs.prettier == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/devcontainer-run
+        with:
+          run-cmd: task ci:prettier
           token: ${{ secrets.GITHUB_TOKEN }}
           dockerhub-username: ${{ secrets.DOCKERHUB_USERNAME }}
           dockerhub-token: ${{ secrets.DOCKERHUB_TOKEN }}
@@ -260,11 +291,11 @@ jobs:
   ci-gate:
     name: CI Gate
     if: always()
-    # integration-tests and codeql are cosalette-specific gates that the
+    # integration-tests, prettier and codeql are cosalette-specific gates that the
     # template's ci-gate does not know about — keep them in needs/results.
     # changes is included so a failed change detection (which skips every
     # dependent job) fails the gate instead of passing it.
-    needs: [changes, lint, unit-tests, integration-tests, complexity, codeql, security]
+    needs: [changes, lint, prettier, unit-tests, integration-tests, complexity, codeql, security]
     runs-on: ubuntu-latest
     steps:
       - name: Evaluate results
@@ -272,6 +303,7 @@ jobs:
           results=(
             "${{ needs.changes.result }}"
             "${{ needs.lint.result }}"
+            "${{ needs.prettier.result }}"
             "${{ needs.unit-tests.result }}"
             "${{ needs.integration-tests.result }}"
             "${{ needs.complexity.result }}"
