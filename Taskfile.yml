@@ -235,6 +235,11 @@ tasks:
     cmds:
       - bash scripts/tests/image-scan-policy.sh
 
+  test:security:deps:policy:
+    desc: Test the expiring pip-audit exception list (scripts/python-audit-acceptance.tsv)
+    cmds:
+      - bash scripts/tests/pip-audit-ignores.sh
+
   test:unit:
     desc: Run unit tests only (fast, every change)
     cmds:

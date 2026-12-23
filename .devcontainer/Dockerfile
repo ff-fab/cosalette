@@ -99,7 +99,7 @@ ARG ROOTLESSKIT_SHA256_ARM64=024c5ec14d5f90d1db5afc0498c0bad6aa7fa66d5a5b02d3060
 # the layer returns to / without changing the image's configured WORKDIR.
 # Refresh the apt layer when reviewing image vulnerabilities. BuildKit otherwise
 # reuses the previous upgrade even when Debian has published security updates.
-ARG APT_SECURITY_REFRESH=2026-12-17
+ARG APT_SECURITY_REFRESH=2026-12-23
 # hadolint ignore=DL3008,DL3003,SC1091
 RUN rm -f /etc/apt/sources.list.d/yarn.list \
     && apt-get update && export DEBIAN_FRONTEND=noninteractive \
@@ -397,9 +397,9 @@ RUN set -eux; \
 # Renovate's checksum workflow verifies both architectures against Anthropic's
 # versioned manifest before refreshing these ARGs.
 # renovate: datasource=npm depName=@anthropic-ai/claude-code
-ARG CLAUDE_CODE_VERSION=2.1.341
-ARG CLAUDE_CODE_SHA256_AMD64=7ed575937424744e244f16560d71438c1f4e77f3d1487b24d153d2750eb4baaa
-ARG CLAUDE_CODE_SHA256_ARM64=b406fb810df10643416b6699bcab0c64a4bb6c7a766b5c09a591ae0f7d3f6b91
+ARG CLAUDE_CODE_VERSION=2.1.348
+ARG CLAUDE_CODE_SHA256_AMD64=4b9d91c439fe61367d06c797a894a59838b82b8b381425660361cf04cfcc5257
+ARG CLAUDE_CODE_SHA256_ARM64=e39ac5dcb574a0bb2055c2e1b192f9ec81e4a2b9d42fd07e7fa119d04f06f8ee
 # Claude Code is a local/interactive dev tool only — CI never invokes `claude`.
 # Default to installing it (local devcontainer builds via VS Code / `devcontainer
 # up` get it out of the box); the CI devcontainer-build workflows set

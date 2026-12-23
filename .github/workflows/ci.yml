@@ -247,7 +247,7 @@ jobs:
 
       - uses: ./.github/actions/devcontainer-run
         with:
-          run-cmd: task security:audit
+          run-cmd: task test:security:deps:policy && task security:audit
           token: ${{ secrets.GITHUB_TOKEN }}
           dockerhub-username: ${{ secrets.DOCKERHUB_USERNAME }}
           dockerhub-token: ${{ secrets.DOCKERHUB_TOKEN }}

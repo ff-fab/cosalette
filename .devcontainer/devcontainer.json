@@ -15,7 +15,7 @@
       "INSTALL_CLAUDE_CODE": "${localEnv:INSTALL_CLAUDE_CODE:true}",
       // Bump the leading date to force a fresh apt upgrade on review day; CI appends
       // an ISO week key so cached apt upgrades are also refreshed weekly.
-      "APT_SECURITY_REFRESH": "2026-12-17/${localEnv:APT_SECURITY_REFRESH:local}"
+      "APT_SECURITY_REFRESH": "2026-12-23/${localEnv:APT_SECURITY_REFRESH:local}"
     }
   },
   "workspaceFolder": "/workspace",
