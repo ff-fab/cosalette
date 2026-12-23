@@ -60,13 +60,47 @@ debian	HIGH	CVE-2026-139738	linux-libc-dev	6.12.122-1	-	kernel_headers
 debian	HIGH	CVE-2026-139795	linux-libc-dev	6.12.122-1	-	kernel_headers
 debian	HIGH	CVE-2026-142930	linux-libc-dev	6.12.122-1	-	kernel_headers
 debian	HIGH	CVE-2026-143400	linux-libc-dev	6.12.122-1	-	kernel_headers
+debian	HIGH	CVE-2026-144713	libgssapi-krb5-2	1.21.3-5+deb13u2	-	absent_components
+debian	HIGH	CVE-2026-144713	libk5crypto3	1.21.3-5+deb13u2	-	absent_components
+debian	HIGH	CVE-2026-144713	libkrb5-3	1.21.3-5+deb13u2	-	absent_components
+debian	HIGH	CVE-2026-144713	libkrb5support0	1.21.3-5+deb13u2	-	absent_components
+debian	HIGH	CVE-2026-144715	libgssapi-krb5-2	1.21.3-5+deb13u2	-	absent_components
+debian	HIGH	CVE-2026-144715	libk5crypto3	1.21.3-5+deb13u2	-	absent_components
+debian	HIGH	CVE-2026-144715	libkrb5-3	1.21.3-5+deb13u2	-	absent_components
+debian	HIGH	CVE-2026-144715	libkrb5support0	1.21.3-5+deb13u2	-	absent_components
+debian	HIGH	CVE-2026-145989	linux-libc-dev	6.12.122-1	-	kernel_headers
 debian	HIGH	CVE-2026-146023	linux-libc-dev	6.12.122-1	-	kernel_headers
 debian	HIGH	CVE-2026-146025	linux-libc-dev	6.12.122-1	-	kernel_headers
+debian	HIGH	CVE-2026-146101	linux-libc-dev	6.12.122-1	-	kernel_headers
+debian	HIGH	CVE-2026-146115	linux-libc-dev	6.12.122-1	-	kernel_headers
 debian	HIGH	CVE-2026-146151	linux-libc-dev	6.12.122-1	-	kernel_headers
 debian	HIGH	CVE-2026-146163	linux-libc-dev	6.12.122-1	-	kernel_headers
+debian	HIGH	CVE-2026-146167	linux-libc-dev	6.12.122-1	-	kernel_headers
 debian	HIGH	CVE-2026-146212	linux-libc-dev	6.12.122-1	-	kernel_headers
 debian	HIGH	CVE-2026-146214	linux-libc-dev	6.12.122-1	-	kernel_headers
-debian	HIGH	CVE-2026-150135	sudo	1.9.16p2-3+deb13u5	-	unused_cli_paths
+debian	HIGH	CVE-2026-146253	linux-libc-dev	6.12.122-1	-	kernel_headers
+debian	HIGH	CVE-2026-146267	linux-libc-dev	6.12.122-1	-	kernel_headers
+debian	HIGH	CVE-2026-146271	linux-libc-dev	6.12.122-1	-	kernel_headers
+debian	HIGH	CVE-2026-146272	linux-libc-dev	6.12.122-1	-	kernel_headers
+debian	HIGH	CVE-2026-146275	linux-libc-dev	6.12.122-1	-	kernel_headers
+debian	HIGH	CVE-2026-146288	linux-libc-dev	6.12.122-1	-	kernel_headers
+debian	HIGH	CVE-2026-146289	linux-libc-dev	6.12.122-1	-	kernel_headers
+debian	HIGH	CVE-2026-146294	linux-libc-dev	6.12.122-1	-	kernel_headers
+debian	HIGH	CVE-2026-146295	linux-libc-dev	6.12.122-1	-	kernel_headers
+debian	HIGH	CVE-2026-146838	libc-bin	2.41-12+deb13u6	-	absent_components
+debian	HIGH	CVE-2026-146838	libc-dev-bin	2.41-12+deb13u6	-	absent_components
+debian	HIGH	CVE-2026-146838	libc-l10n	2.41-12+deb13u6	-	absent_components
+debian	HIGH	CVE-2026-146838	libc6	2.41-12+deb13u6	-	absent_components
+debian	HIGH	CVE-2026-146838	libc6-dev	2.41-12+deb13u6	-	absent_components
+debian	HIGH	CVE-2026-146838	locales	2.41-12+deb13u6	-	absent_components
+debian	HIGH	CVE-2026-149235	libnss3	2:3.110-1+deb13u5	-	absent_components
+debian	HIGH	CVE-2026-149235	libnss3-dev	2:3.110-1+deb13u5	-	absent_components
+debian	HIGH	CVE-2026-154739	libsqlite3-0	3.46.1-7+deb13u2	-	parsers
+debian	HIGH	CVE-2026-154739	libsqlite3-dev	3.46.1-7+deb13u2	-	parsers
+debian	HIGH	CVE-2026-154740	libsqlite3-0	3.46.1-7+deb13u2	-	parsers
+debian	HIGH	CVE-2026-154740	libsqlite3-dev	3.46.1-7+deb13u2	-	parsers
+debian	HIGH	CVE-2026-155333	vim-common	2:9.1.1230-2+deb13u2	-	absent_components
+debian	HIGH	CVE-2026-155333	vim-tiny	2:9.1.1230-2+deb13u2	-	absent_components
 debian	HIGH	CVE-2026-16742	libsystemd0	257.13-1~deb13u1	-	absent_components
 debian	HIGH	CVE-2026-16742	libudev1	257.13-1~deb13u1	-	absent_components
 debian	HIGH	CVE-2026-23102	linux-libc-dev	6.12.122-1	-	kernel_headers
@@ -169,37 +203,30 @@ debian	HIGH	CVE-2026-9538	perl-base	5.40.1-6+deb13u1	-	parsers
 debian	HIGH	CVE-2026-9538	perl-modules-5.40	5.40.1-6+deb13u1	-	parsers
 debian	HIGH	CVE-2026-98118	linux-libc-dev	6.12.122-1	-	kernel_headers
 usr/bin/rootlessctl	HIGH	CVE-2026-97044	stdlib	v1.26.11	1.26.12, 1.27.5	go_tools
-usr/bin/rootlessctl	HIGH	CVE-2026-97047	stdlib	v1.26.11	1.26.12, 1.27.5	go_tools
 usr/bin/rootlessctl	HIGH	CVE-2026-97048	stdlib	v1.26.11	1.26.12, 1.27.5	go_tools
 usr/bin/rootlessctl	HIGH	CVE-2026-97049	stdlib	v1.26.11	1.26.12, 1.27.5	go_tools
 usr/bin/rootlessctl	HIGH	CVE-2026-97053	stdlib	v1.26.11	1.26.12, 1.27.5	go_tools
 usr/bin/rootlesskit	HIGH	CVE-2026-97044	golang.org/x/net	v0.63.0	0.64.0	go_tools
 usr/bin/rootlesskit	HIGH	CVE-2026-97044	stdlib	v1.26.11	1.26.12, 1.27.5	go_tools
-usr/bin/rootlesskit	HIGH	CVE-2026-97047	golang.org/x/net	v0.63.0	0.64.0	go_tools
-usr/bin/rootlesskit	HIGH	CVE-2026-97047	stdlib	v1.26.11	1.26.12, 1.27.5	go_tools
 usr/bin/rootlesskit	HIGH	CVE-2026-97048	stdlib	v1.26.11	1.26.12, 1.27.5	go_tools
 usr/bin/rootlesskit	HIGH	CVE-2026-97049	stdlib	v1.26.11	1.26.12, 1.27.5	go_tools
 usr/bin/rootlesskit	HIGH	CVE-2026-97053	stdlib	v1.26.11	1.26.12, 1.27.5	go_tools
 usr/bin/rootlesskit-docker-proxy	HIGH	CVE-2026-97044	stdlib	v1.26.11	1.26.12, 1.27.5	go_tools
-usr/bin/rootlesskit-docker-proxy	HIGH	CVE-2026-97047	stdlib	v1.26.11	1.26.12, 1.27.5	go_tools
 usr/bin/rootlesskit-docker-proxy	HIGH	CVE-2026-97048	stdlib	v1.26.11	1.26.12, 1.27.5	go_tools
 usr/bin/rootlesskit-docker-proxy	HIGH	CVE-2026-97049	stdlib	v1.26.11	1.26.12, 1.27.5	go_tools
 usr/bin/rootlesskit-docker-proxy	HIGH	CVE-2026-97053	stdlib	v1.26.11	1.26.12, 1.27.5	go_tools
 usr/libexec/docker/cli-plugins/docker-buildx	HIGH	CVE-2026-17106	github.com/moby/go-archive	v0.2.0	0.3.0	go_tools
 usr/libexec/docker/cli-plugins/docker-buildx	HIGH	CVE-2026-41567	github.com/docker/docker	v28.5.2+incompatible	-	go_tools
 usr/libexec/docker/cli-plugins/docker-buildx	HIGH	CVE-2026-42306	github.com/docker/docker	v28.5.2+incompatible	-	go_tools
+usr/libexec/docker/cli-plugins/docker-buildx	HIGH	CVE-2026-92543	github.com/docker/docker	v28.5.2+incompatible	-	go_tools
 usr/libexec/docker/cli-plugins/docker-buildx	HIGH	CVE-2026-97044	golang.org/x/net	v0.62.0	0.64.0	go_tools
 usr/libexec/docker/cli-plugins/docker-buildx	HIGH	CVE-2026-97044	stdlib	v1.27.4	1.26.12, 1.27.5	go_tools
-usr/libexec/docker/cli-plugins/docker-buildx	HIGH	CVE-2026-97047	golang.org/x/net	v0.62.0	0.64.0	go_tools
-usr/libexec/docker/cli-plugins/docker-buildx	HIGH	CVE-2026-97047	stdlib	v1.27.4	1.26.12, 1.27.5	go_tools
 usr/libexec/docker/cli-plugins/docker-buildx	HIGH	CVE-2026-97048	stdlib	v1.27.4	1.26.12, 1.27.5	go_tools
 usr/libexec/docker/cli-plugins/docker-buildx	HIGH	CVE-2026-97049	stdlib	v1.27.4	1.26.12, 1.27.5	go_tools
 usr/libexec/docker/cli-plugins/docker-buildx	HIGH	CVE-2026-97050	stdlib	v1.27.4	1.27.5	go_tools
 usr/libexec/docker/cli-plugins/docker-buildx	HIGH	CVE-2026-97053	stdlib	v1.27.4	1.26.12, 1.27.5	go_tools
 usr/local/bin/bd	HIGH	CVE-2026-97044	golang.org/x/net	v0.62.0	0.64.0	go_tools
 usr/local/bin/bd	HIGH	CVE-2026-97044	stdlib	v1.27.4	1.26.12, 1.27.5	go_tools
-usr/local/bin/bd	HIGH	CVE-2026-97047	golang.org/x/net	v0.62.0	0.64.0	go_tools
-usr/local/bin/bd	HIGH	CVE-2026-97047	stdlib	v1.27.4	1.26.12, 1.27.5	go_tools
 usr/local/bin/bd	HIGH	CVE-2026-97048	stdlib	v1.27.4	1.26.12, 1.27.5	go_tools
 usr/local/bin/bd	HIGH	CVE-2026-97049	stdlib	v1.27.4	1.26.12, 1.27.5	go_tools
 usr/local/bin/bd	HIGH	CVE-2026-97050	stdlib	v1.27.4	1.27.5	go_tools
@@ -209,16 +236,12 @@ usr/local/bin/dolt	HIGH	CVE-2026-78661	golang.org/x/net	v0.61.0	0.62.0	go_tools
 usr/local/bin/dolt	HIGH	CVE-2026-84445	google.golang.org/grpc	v1.83.1	1.82.2, 1.83.2, 1.84.0-dev.0.20260825144003-d5a41119e0e3, 1.85.0-dev.0.20260825072537-93e31b48545e	go_tools
 usr/local/bin/dolt	HIGH	CVE-2026-97044	golang.org/x/net	v0.61.0	0.64.0	go_tools
 usr/local/bin/dolt	HIGH	CVE-2026-97044	stdlib	v1.27.3	1.26.12, 1.27.5	go_tools
-usr/local/bin/dolt	HIGH	CVE-2026-97047	golang.org/x/net	v0.61.0	0.64.0	go_tools
-usr/local/bin/dolt	HIGH	CVE-2026-97047	stdlib	v1.27.3	1.26.12, 1.27.5	go_tools
 usr/local/bin/dolt	HIGH	CVE-2026-97048	stdlib	v1.27.3	1.26.12, 1.27.5	go_tools
 usr/local/bin/dolt	HIGH	CVE-2026-97049	stdlib	v1.27.3	1.26.12, 1.27.5	go_tools
 usr/local/bin/dolt	HIGH	CVE-2026-97050	stdlib	v1.27.3	1.27.5	go_tools
 usr/local/bin/dolt	HIGH	CVE-2026-97053	stdlib	v1.27.3	1.26.12, 1.27.5	go_tools
 usr/local/bin/syft	HIGH	CVE-2026-97044	golang.org/x/net	v0.62.0	0.64.0	go_tools
 usr/local/bin/syft	HIGH	CVE-2026-97044	stdlib	v1.27.3	1.26.12, 1.27.5	go_tools
-usr/local/bin/syft	HIGH	CVE-2026-97047	golang.org/x/net	v0.62.0	0.64.0	go_tools
-usr/local/bin/syft	HIGH	CVE-2026-97047	stdlib	v1.27.3	1.26.12, 1.27.5	go_tools
 usr/local/bin/syft	HIGH	CVE-2026-97048	stdlib	v1.27.3	1.26.12, 1.27.5	go_tools
 usr/local/bin/syft	HIGH	CVE-2026-97049	stdlib	v1.27.3	1.26.12, 1.27.5	go_tools
 usr/local/bin/syft	HIGH	CVE-2026-97050	stdlib	v1.27.3	1.27.5	go_tools
@@ -226,8 +249,6 @@ usr/local/bin/syft	HIGH	CVE-2026-97053	stdlib	v1.27.3	1.26.12, 1.27.5	go_tools
 usr/local/bin/syft	HIGH	GHSA-8r27-mm5g-38ww	github.com/blakesmith/ar	v0.0.0-20190502131153-809d4375e1fb	-	go_tools
 usr/local/bin/task	HIGH	CVE-2026-97044	golang.org/x/net	v0.63.0	0.64.0	go_tools
 usr/local/bin/task	HIGH	CVE-2026-97044	stdlib	v1.27.4	1.26.12, 1.27.5	go_tools
-usr/local/bin/task	HIGH	CVE-2026-97047	golang.org/x/net	v0.63.0	0.64.0	go_tools
-usr/local/bin/task	HIGH	CVE-2026-97047	stdlib	v1.27.4	1.26.12, 1.27.5	go_tools
 usr/local/bin/task	HIGH	CVE-2026-97048	stdlib	v1.27.4	1.26.12, 1.27.5	go_tools
 usr/local/bin/task	HIGH	CVE-2026-97049	stdlib	v1.27.4	1.26.12, 1.27.5	go_tools
 usr/local/bin/task	HIGH	CVE-2026-97050	stdlib	v1.27.4	1.27.5	go_tools
