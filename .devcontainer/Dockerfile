@@ -398,8 +398,8 @@ RUN set -eux; \
 # versioned manifest before refreshing these ARGs.
 # renovate: datasource=npm depName=@anthropic-ai/claude-code
 ARG CLAUDE_CODE_VERSION=2.1.348
-ARG CLAUDE_CODE_SHA256_AMD64=7ed575937424744e244f16560d71438c1f4e77f3d1487b24d153d2750eb4baaa
-ARG CLAUDE_CODE_SHA256_ARM64=b406fb810df10643416b6699bcab0c64a4bb6c7a766b5c09a591ae0f7d3f6b91
+ARG CLAUDE_CODE_SHA256_AMD64=4b9d91c439fe61367d06c797a894a59838b82b8b381425660361cf04cfcc5257
+ARG CLAUDE_CODE_SHA256_ARM64=e39ac5dcb574a0bb2055c2e1b192f9ec81e4a2b9d42fd07e7fa119d04f06f8ee
 # Claude Code is a local/interactive dev tool only — CI never invokes `claude`.
 # Default to installing it (local devcontainer builds via VS Code / `devcontainer
 # up` get it out of the box); the CI devcontainer-build workflows set
