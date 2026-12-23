@@ -50,6 +50,21 @@ run_raw_task() {
 }
 
 # ---------------------------------------------------------------------------
+# load_audit_ignores: fill AUDIT_IGNORES with --ignore-vuln arguments for the
+# unexpired rows of scripts/python-audit-acceptance.tsv. Fails on a malformed
+# list; expired rows are reported and dropped, so pip-audit fails on them.
+# ---------------------------------------------------------------------------
+AUDIT_IGNORES=()
+load_audit_ignores() {
+    local out
+    out="$(bash scripts/pip-audit-ignores.sh)" || return
+    AUDIT_IGNORES=()
+    if [ -n "${out}" ]; then
+        mapfile -t AUDIT_IGNORES <<< "${out}"
+    fi
+}
+
+# ---------------------------------------------------------------------------
 # Per-task default timeouts — KEEP IN SYNC with the _run_impl arms below.
 # When adding a new task, add both a case arm and a timeout entry here.
 # ---------------------------------------------------------------------------
@@ -216,10 +231,12 @@ _run_impl() {
             ;;
 
         security:deps)
+            # Reviewed, expiring exceptions: scripts/python-audit-acceptance.tsv.
+            load_audit_ignores || return
             uv export --format requirements-txt \
                 --all-extras --all-groups --no-emit-project \
                 | uv run pip-audit -r /dev/stdin \
-                    --strict --progress-spinner off
+                    --strict --progress-spinner off "${AUDIT_IGNORES[@]}"
             ;;
 
         security:deps:env)
@@ -231,10 +248,11 @@ _run_impl() {
             # (cosalette): pip-audit --strict fatals on any skipped dependency,
             # so an editable local install (never published to PyPI) can't be
             # passed through directly — it must not appear in the input at all.
+            load_audit_ignores || return
             uv sync --frozen --all-extras --all-groups
             uv pip freeze --python "${UV_PROJECT_ENVIRONMENT:-packages/.venv}/bin/python" --exclude-editable \
                 | uv run --no-sync pip-audit -r /dev/stdin \
-                    --strict --progress-spinner off
+                    --strict --progress-spinner off "${AUDIT_IGNORES[@]}"
             ;;
 
         security:rust)

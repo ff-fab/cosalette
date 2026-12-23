@@ -1,0 +1,15 @@
+# Reviewed, time-limited pip-audit exceptions for the locked Python environment.
+# scripts/pip-audit-ignores.sh turns each unexpired row into --ignore-vuln for
+# `task security:deps` and `task security:deps:env`. On its review date a row
+# stops applying and the audit fails again, so it must be re-evaluated first.
+# Add a row only when no fixed release exists; remove it as soon as one does.
+# Columns (tab-separated): id	package	expires (YYYY-MM-DD)	owner	reason
+#
+# CVE-2026-137940 (GHSA-rr9w-vmjp-9cg9, moderate): ImageMath integer division and
+# modulo trap on INT32_MIN / -1 (SIGFPE). Re-evaluated 2026-12-23: every Pillow
+# release through 13.0.0 is affected and the fix (python-pillow/Pillow#10641) is
+# unreleased. Pillow is only a dev-group dependency of cairosvg, which rasterises
+# the repository's own brand SVGs (scripts/render_brand_assets.py); no code calls
+# ImageMath, and no untrusted images are processed. Impact is a crash of a local
+# developer script. Short review period: Pillow usually ships fixes within weeks.
+CVE-2026-137940	pillow	2027-01-06	cos-nxu6	No fixed Pillow release; ImageMath unused, dev-only brand rendering of trusted SVGs. See comment above.
