@@ -149,10 +149,10 @@ jobs:
           name: sbom
           path: sbom/
 
-  # ── Integration test gate (temporarily without MQTT, cos-zfsz) ─────────
+  # ── Full integration test gate ─────────────────────────────────────────
 
   integration-gate:
-    name: Integration Gate (without MQTT)
+    name: Integration Gate (Full Suite)
     needs: release-please
     if: needs.release-please.outputs.release_created == 'true'
     uses: ./.github/workflows/integration-tests.yml
@@ -160,9 +160,7 @@ jobs:
       contents: read
       packages: read
     with:
-      # TEMPORARY: MQTT excluded while the MQTT tests fail on the CI runners
-      # (cos-8nmq). Restore `suite: full` once cos-8nmq is fixed (cos-zfsz).
-      suite: integration
+      suite: full
     secrets:
       DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
       DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}

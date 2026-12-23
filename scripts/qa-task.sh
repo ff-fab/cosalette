@@ -129,8 +129,7 @@ _run_impl() {
             ;;
 
         test:mqtt)
-            uv run pytest \
-                "${_PKG}/tests/integration/test_mqtt_integration.py" \
+            uv run pytest "${_PKG}/tests/integration/" \
                 -v --tb=short -m mqtt --junitxml=results-mqtt.xml
             ;;
 
