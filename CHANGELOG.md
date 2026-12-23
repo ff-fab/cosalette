@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.12.3](https://github.com/ff-fab/cosalette/compare/v0.12.2...v0.12.3) (2026-12-23)
+
+
+### Bug Fixes
+
+* **cli:** ignore an empty .git when finding the repo root ([4c0805b](https://github.com/ff-fab/cosalette/commit/4c0805b6645145de8879971459123e184e342df5))
+* **deps:** bump serde_json to 1.0.157 (RUSTSEC-2026-0649/0650/0659) ([d765a53](https://github.com/ff-fab/cosalette/commit/d765a53a6f178689c97dd9ac57fa93485d9bf938))
+* **deps:** drop orjson runtime dependency in favour of stdlib json (cos-eg82) ([d765a53](https://github.com/ff-fab/cosalette/commit/d765a53a6f178689c97dd9ac57fa93485d9bf938))
+* **devcontainer:** refresh apt layer for the sudo security update DSA-6727-1 ([2881d8f](https://github.com/ff-fab/cosalette/commit/2881d8f3428756a16a820523169f6c73a138f11c))
+* **devcontainer:** set core.hooksPath to the tracked beads hooks ([4c0805b](https://github.com/ff-fab/cosalette/commit/4c0805b6645145de8879971459123e184e342df5))
+* **devcontainer:** update beads to v1.4.0 for patched archive dependency ([9512aad](https://github.com/ff-fab/cosalette/commit/9512aadb7cf4438bf54a17160cb0989c2855ccf5))
+* **security:** accept unfixed Pillow advisory GHSA-rr9w-vmjp-9cg9 until 2027-01-06 ([2881d8f](https://github.com/ff-fab/cosalette/commit/2881d8f3428756a16a820523169f6c73a138f11c))
+* **security:** drop devcontainer scan rows fixed by Dolt 2.8.4 ([703aa6e](https://github.com/ff-fab/cosalette/commit/703aa6e5cb717d875bffc2ee6b564ff95b44773e))
+* **security:** re-baseline devcontainer image scan and renew acceptance (cos-nxu6) ([2881d8f](https://github.com/ff-fab/cosalette/commit/2881d8f3428756a16a820523169f6c73a138f11c))
+* **security:** reassess devcontainer scan acceptances ([4c0805b](https://github.com/ff-fab/cosalette/commit/4c0805b6645145de8879971459123e184e342df5))
+
 ## [0.12.2](https://github.com/ff-fab/cosalette/compare/v0.12.1...v0.12.2) (2026-11-22)
 
 
