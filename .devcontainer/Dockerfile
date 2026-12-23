@@ -254,7 +254,7 @@ RUN set -eux; \
 # is macOS-only as of beads v1.0.0.
 # The official image ships the same static binary as the release tarball;
 # Renovate updates its tag and digest together (ADR-090).
-COPY --from=dolthub/dolt:2.8.2@sha256:3aedb905a6ec22ee957428eb54a596140db8f0216df632abb3b1a882e3c5d475 /usr/local/bin/dolt /usr/local/bin/dolt
+COPY --from=dolthub/dolt:2.8.4@sha256:1069bf5d42a7b7e7a9b6f31982aa1ae5bc12c2d49614dd881bb5cc50487eda81 /usr/local/bin/dolt /usr/local/bin/dolt
 # Dolt stores this setting per home; configure build-time root and vscode.
 RUN dolt config --global --add versioncheck.disabled true \
     && runuser -u vscode -- env HOME=/home/vscode \
