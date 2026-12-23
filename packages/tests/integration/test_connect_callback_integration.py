@@ -40,11 +40,11 @@ class TestConnectCallbackIntegration:
         self,
     ) -> None:
         """Callback fires exactly once on the first broker connection."""
-        port = _find_free_port()
-        container = MosquittoBroker(host_port=port)
+        container = MosquittoBroker(fixed_port=True)
 
         try:
             container.start()
+            port = container.host_port
             host = container.get_container_host_ip()
 
             test_id = uuid.uuid4().hex
@@ -94,11 +94,11 @@ class TestConnectCallbackIntegration:
         self,
     ) -> None:
         """Callback fires on reconnect; retained 'online' visible to late subscriber."""
-        port = _find_free_port()
-        container = MosquittoBroker(host_port=port)
+        container = MosquittoBroker(fixed_port=True)
 
         try:
             container.start()
+            port = container.host_port
             host = container.get_container_host_ip()
 
             test_id = uuid.uuid4().hex
@@ -155,7 +155,7 @@ class TestConnectCallbackIntegration:
                 assert not client.is_connected, "Client should lose connection"
 
                 # Phase 3: restart broker
-                docker_container.start()
+                container.restart()
                 await asyncio.sleep(1)
 
                 await _wait_connected(client, timeout=10.0)
@@ -205,16 +205,6 @@ class TestConnectCallbackIntegration:
 # ---------------------------------------------------------------------------
 # Helpers (local copies — each integration module is self-contained)
 # ---------------------------------------------------------------------------
-
-
-def _find_free_port() -> int:
-    import socket
-
-    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
-        s.bind(("127.0.0.1", 0))
-        port = s.getsockname()[1]
-        assert isinstance(port, int)
-        return port
 
 
 async def _wait_connected(*clients: MqttClient, timeout: float = 10.0) -> None:
