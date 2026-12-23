@@ -1,12 +1,20 @@
 """Mosquitto test broker shared by the MQTT integration tests.
 
 The broker config is copied into the created container before it starts,
-never bind-mounted from the host.  Under rootless Docker (the CI
-devcontainer) a bind-mounted pytest tmp file can be unreadable to the
-broker, which then exits with "Unable to open config file" (cos-8nmq).
-A file copied into the container's own filesystem is independent of host
-paths, ownership and user-namespace mapping, and survives the
-``kill`` + ``start`` cycle the reconnection tests use.
+never bind-mounted from the host.  A file in the container's own filesystem
+is independent of host paths, ownership and user-namespace mapping, and
+survives the ``kill`` + ``start`` cycle the reconnection tests use.
+
+The broker also runs from a copy of the image's binary, not from
+``/usr/sbin/mosquitto`` (cos-8nmq).  Ubuntu 26.04 hosts (the GitHub
+``ubuntu-latest`` runners) ship an enforcing AppArmor profile, from the
+``apparmor`` package, that attaches to the path ``/usr/sbin/mosquitto`` and
+only lets the broker read ``/etc/mosquitto/*``.  Rootless Docker (the CI
+devcontainer) cannot give containers an AppArmor profile of their own, so a
+container that execs ``/usr/sbin/mosquitto`` falls under the host profile and
+every config open fails with EACCES ("Unable to open config file").  A copy
+at another path matches no profile and runs unconfined, like any other
+process in the container.
 """
 
 from __future__ import annotations
@@ -35,9 +43,28 @@ persistence false
 
 _CONTAINER_CONFIG_PATH = "/mosquitto/config/mosquitto.conf"
 
+IMAGE_BROKER_PATH = "/usr/sbin/mosquitto"
+"""Where the image installs the broker; host AppArmor profiles attach here."""
+
+BROKER_PATH = "/mosquitto/broker/mosquitto"
+"""Where the broker runs from: a copy of :data:`IMAGE_BROKER_PATH`."""
+
+# Copy the binary on every start (``cp`` replaces it after a ``kill`` +
+# ``start`` cycle) and exec it, so the broker stays PID 1 and gets signals.
+_ENTRYPOINT = [
+    "/bin/sh",
+    "-c",
+    f"mkdir -p {BROKER_PATH.rsplit('/', 1)[0]}"
+    f" && cp {IMAGE_BROKER_PATH} {BROKER_PATH}"
+    f" && exec {BROKER_PATH} -c {_CONTAINER_CONFIG_PATH}",
+]
+
 
 class MosquittoBroker(MosquittoContainer):
     """Mosquitto container with the test config copied in, not bind-mounted.
+
+    The broker runs from :data:`BROKER_PATH`, out of reach of host AppArmor
+    profiles that attach to :data:`IMAGE_BROKER_PATH` (see module docstring).
 
     Args:
         host_port: Pin the broker to this host port so it survives a Docker
@@ -64,6 +91,7 @@ class MosquittoBroker(MosquittoContainer):
         self.with_exposed_ports(self.MQTT_PORT)
         self.with_tmpfs_mount("/data")
         self.with_copy_into_container(MOSQUITTO_CONF, _CONTAINER_CONFIG_PATH)
+        self.with_kwargs(entrypoint=_ENTRYPOINT)
         DockerContainer.start(self)
         wait_for_logs(self, r"mosquitto version \d+.\d+.\d+ running", timeout=30)
         return self

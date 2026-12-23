@@ -7,7 +7,8 @@ cannot cover.
 Test Techniques Used:
     - State Transition Testing: connect/disconnect lifecycle
     - Round-trip Testing: pub/sub message fidelity through real broker
-    - Error Guessing: idempotent stop, retained delivery to late subscriber
+    - Error Guessing: idempotent stop, retained delivery to late subscriber,
+      broker binary outside the host AppArmor attachment path (cos-8nmq)
     - Integration Wiring: LWT config accepted by real broker
     - Boundary Value Analysis: MQTT 5 retained expiry and refresh window
     - Disruption Recovery: reconnection after broker restart
@@ -27,12 +28,17 @@ import socket
 import uuid
 
 import pytest
+from testcontainers.mqtt import MosquittoContainer
 
 from cosalette._health import build_will_config
 from cosalette._mqtt import WillConfig
 from cosalette._mqtt._client import MqttClient
 from cosalette._settings import MqttSettings
-from tests.integration._mosquitto import MosquittoBroker
+from tests.integration._mosquitto import (
+    BROKER_PATH,
+    IMAGE_BROKER_PATH,
+    MosquittoBroker,
+)
 
 pytestmark = [pytest.mark.integration, pytest.mark.mqtt]
 
@@ -40,6 +46,34 @@ pytestmark = [pytest.mark.integration, pytest.mark.mqtt]
 # ---------------------------------------------------------------------------
 # Connect / Disconnect
 # ---------------------------------------------------------------------------
+
+
+class TestBrokerFixture:
+    """Guard the test broker against host AppArmor confinement (cos-8nmq)."""
+
+    def test_broker_runs_outside_host_apparmor_attachment_path(
+        self,
+        mosquitto_container: MosquittoContainer,
+    ) -> None:
+        """Broker process runs from BROKER_PATH, not /usr/sbin/mosquitto.
+
+        Technique: Error Guessing — Ubuntu 26.04 hosts confine any process
+        exec'd from /usr/sbin/mosquitto under rootless Docker, and the
+        broker then cannot open its config.  Hosts without that profile
+        (most dev machines) never show the failure, so assert the path.
+        """
+        # Arrange
+        container = mosquitto_container
+
+        # Act — /proc/1/exe needs ptrace access once the broker drops to
+        # the mosquitto user; argv[0] in the world-readable cmdline does not.
+        exit_code, output = container.exec(["cat", "/proc/1/cmdline"])
+
+        # Assert
+        assert exit_code == 0, output
+        argv0 = output.split(b"\0", 1)[0].decode()
+        assert argv0 == BROKER_PATH
+        assert argv0 != IMAGE_BROKER_PATH
 
 
 class TestConnectDisconnect:
