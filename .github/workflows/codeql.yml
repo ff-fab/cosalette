@@ -20,13 +20,17 @@ on:
     - cron: '0 6 * * 1'
   workflow_dispatch: # Manual trigger for ad-hoc scans
 
+# Least privilege (OpenSSF Scorecard Token-Permissions): read-only at the top,
+# SARIF upload rights only on the analysis job, mirroring the ci.yml leg.
 permissions:
   contents: read
-  security-events: write
 
 jobs:
   analyze:
     name: Analyze (${{ matrix.language }})
+    permissions:
+      contents: read
+      security-events: write
     # Code scanning is only available on private repos with GitHub Advanced
     # Security — skip entirely for private repos.
     if: github.event.repository.private == false
