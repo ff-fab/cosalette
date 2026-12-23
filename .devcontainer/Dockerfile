@@ -397,9 +397,9 @@ RUN set -eux; \
 # Renovate's checksum workflow verifies both architectures against Anthropic's
 # versioned manifest before refreshing these ARGs.
 # renovate: datasource=npm depName=@anthropic-ai/claude-code
-ARG CLAUDE_CODE_VERSION=2.1.348
-ARG CLAUDE_CODE_SHA256_AMD64=4b9d91c439fe61367d06c797a894a59838b82b8b381425660361cf04cfcc5257
-ARG CLAUDE_CODE_SHA256_ARM64=e39ac5dcb574a0bb2055c2e1b192f9ec81e4a2b9d42fd07e7fa119d04f06f8ee
+ARG CLAUDE_CODE_VERSION=2.1.357
+ARG CLAUDE_CODE_SHA256_AMD64=13a0a73b1ffac5dd027d6ae91715fe2d23f5c64d6a48ddf70b7012f9ece5dc62
+ARG CLAUDE_CODE_SHA256_ARM64=24c6673a7169401174a57bda888e38ed27fa0d8823b6214db9c90d907b285754
 # Claude Code is a local/interactive dev tool only — CI never invokes `claude`.
 # Default to installing it (local devcontainer builds via VS Code / `devcontainer
 # up` get it out of the box); the CI devcontainer-build workflows set
