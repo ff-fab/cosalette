@@ -231,10 +231,6 @@ usr/local/bin/bd	HIGH	CVE-2026-97048	stdlib	v1.27.4	1.26.12, 1.27.5	go_tools
 usr/local/bin/bd	HIGH	CVE-2026-97049	stdlib	v1.27.4	1.26.12, 1.27.5	go_tools
 usr/local/bin/bd	HIGH	CVE-2026-97050	stdlib	v1.27.4	1.27.5	go_tools
 usr/local/bin/bd	HIGH	CVE-2026-97053	stdlib	v1.27.4	1.26.12, 1.27.5	go_tools
-usr/local/bin/dolt	HIGH	CVE-2026-116591	github.com/klauspost/compress	v1.18.7	1.20.2	go_tools
-usr/local/bin/dolt	HIGH	CVE-2026-78661	golang.org/x/net	v0.61.0	0.62.0	go_tools
-usr/local/bin/dolt	HIGH	CVE-2026-84445	google.golang.org/grpc	v1.83.1	1.82.2, 1.83.2, 1.84.0-dev.0.20260825144003-d5a41119e0e3, 1.85.0-dev.0.20260825072537-93e31b48545e	go_tools
-usr/local/bin/dolt	HIGH	CVE-2026-97044	golang.org/x/net	v0.61.0	0.64.0	go_tools
 usr/local/bin/dolt	HIGH	CVE-2026-97044	stdlib	v1.27.3	1.26.12, 1.27.5	go_tools
 usr/local/bin/dolt	HIGH	CVE-2026-97048	stdlib	v1.27.3	1.26.12, 1.27.5	go_tools
 usr/local/bin/dolt	HIGH	CVE-2026-97049	stdlib	v1.27.3	1.26.12, 1.27.5	go_tools
