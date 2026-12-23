@@ -19,8 +19,11 @@ process in the container.
 
 from __future__ import annotations
 
+import socket
+import time
 from typing import Self, override
 
+from docker.errors import APIError
 from testcontainers.core.container import DockerContainer
 from testcontainers.core.waiting_utils import wait_for_logs
 from testcontainers.mqtt import MosquittoContainer
@@ -59,6 +62,29 @@ _ENTRYPOINT = [
     f" && exec {BROKER_PATH} -c {_CONTAINER_CONFIG_PATH}",
 ]
 
+_START_ATTEMPTS = 5
+_RESTART_TIMEOUT = 10.0
+
+
+def _is_port_conflict(error: APIError) -> bool:
+    """Whether Docker failed to publish a host port that is already taken."""
+    return "address already in use" in str(error)
+
+
+def _find_free_port() -> int:
+    """Return a host port that is free on all interfaces right now.
+
+    Probes the wildcard address, as the published port binds it (rootless
+    Docker's port manager listens on ``0.0.0.0``).  Another process can
+    still take the port before Docker binds it, so callers retry on a
+    port conflict.
+    """
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        s.bind(("", 0))
+        port = s.getsockname()[1]
+        assert isinstance(port, int)
+        return port
+
 
 class MosquittoBroker(MosquittoContainer):
     """Mosquitto container with the test config copied in, not bind-mounted.
@@ -67,14 +93,20 @@ class MosquittoBroker(MosquittoContainer):
     profiles that attach to :data:`IMAGE_BROKER_PATH` (see module docstring).
 
     Args:
-        host_port: Pin the broker to this host port so it survives a Docker
-            ``kill`` + ``start`` cycle (reconnection tests).  ``None`` keeps
-            the default random host port.
+        fixed_port: Publish the broker on a host port picked up front, so
+            it survives a Docker ``kill`` + :meth:`restart` cycle
+            (reconnection tests).  ``False`` lets Docker pick the port.
     """
 
-    def __init__(self, host_port: int | None = None) -> None:
+    def __init__(self, *, fixed_port: bool = False) -> None:
         super().__init__(image=MOSQUITTO_IMAGE)
-        self._host_port = host_port
+        self._fixed_port = fixed_port
+        self._host_port: int | None = None
+
+    @property
+    def host_port(self) -> int:
+        """The host port the broker's MQTT listener is published on."""
+        return int(self.get_exposed_port(self.MQTT_PORT))
 
     @override
     def start(self, configfile: str | None = None) -> Self:
@@ -84,6 +116,9 @@ class MosquittoBroker(MosquittoContainer):
         host config file.  Its ``_wait`` is also bypassed: it picks the
         Mosquitto 1.x code path from the text after the last ``:`` in the
         image name, which for a digest-pinned image is the digest.
+
+        With ``fixed_port``, a port taken between picking it and Docker
+        publishing it fails the start; retry with a fresh port.
         """
         if configfile is not None:
             msg = "MosquittoBroker always uses MOSQUITTO_CONF"
@@ -92,9 +127,46 @@ class MosquittoBroker(MosquittoContainer):
         self.with_tmpfs_mount("/data")
         self.with_copy_into_container(MOSQUITTO_CONF, _CONTAINER_CONFIG_PATH)
         self.with_kwargs(entrypoint=_ENTRYPOINT)
-        DockerContainer.start(self)
-        wait_for_logs(self, r"mosquitto version \d+.\d+.\d+ running", timeout=30)
+        for attempt in range(1, _START_ATTEMPTS + 1):
+            if self._fixed_port:
+                self._host_port = _find_free_port()
+            try:
+                DockerContainer.start(self)
+                break
+            except APIError as e:
+                if not (self._fixed_port and _is_port_conflict(e)):
+                    raise
+                if attempt == _START_ATTEMPTS:
+                    raise
+                self._remove_failed_container()
+        self._wait_running()
         return self
+
+    def restart(self) -> None:
+        """Start the broker container again after a Docker ``kill``.
+
+        The fixed host port is published again.  Retries while it is still
+        taken, for example while the killed container's port is released.
+        """
+        container = self.get_wrapped_container()
+        deadline = time.monotonic() + _RESTART_TIMEOUT
+        while True:
+            try:
+                container.start()
+                return
+            except APIError as e:
+                if not _is_port_conflict(e) or time.monotonic() >= deadline:
+                    raise
+                time.sleep(0.2)
+
+    def _wait_running(self) -> None:
+        wait_for_logs(self, r"mosquitto version \d+.\d+.\d+ running", timeout=30)
+
+    def _remove_failed_container(self) -> None:
+        container = self._container
+        self._container = None
+        if container is not None:
+            container.remove(force=True)
 
     @override
     def _configure(self) -> None:

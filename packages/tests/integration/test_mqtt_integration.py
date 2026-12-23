@@ -8,7 +8,8 @@ Test Techniques Used:
     - State Transition Testing: connect/disconnect lifecycle
     - Round-trip Testing: pub/sub message fidelity through real broker
     - Error Guessing: idempotent stop, retained delivery to late subscriber,
-      broker binary outside the host AppArmor attachment path (cos-8nmq)
+      broker binary outside the host AppArmor attachment path (cos-8nmq),
+      fixed host port taken before Docker publishes it
     - Integration Wiring: LWT config accepted by real broker
     - Boundary Value Analysis: MQTT 5 retained expiry and refresh window
     - Disruption Recovery: reconnection after broker restart
@@ -34,6 +35,7 @@ from cosalette._health import build_will_config
 from cosalette._mqtt import WillConfig
 from cosalette._mqtt._client import MqttClient
 from cosalette._settings import MqttSettings
+from tests.integration import _mosquitto
 from tests.integration._mosquitto import (
     BROKER_PATH,
     IMAGE_BROKER_PATH,
@@ -74,6 +76,35 @@ class TestBrokerFixture:
         argv0 = output.split(b"\0", 1)[0].decode()
         assert argv0 == BROKER_PATH
         assert argv0 != IMAGE_BROKER_PATH
+
+    def test_fixed_port_start_retries_when_port_is_taken(
+        self,
+        monkeypatch: pytest.MonkeyPatch,
+    ) -> None:
+        """A fixed-port broker retries on a fresh port after a port conflict.
+
+        Technique: Error Guessing — the port is picked before Docker
+        publishes it, so another process can take it in between.  Force
+        that by handing out a port this test is listening on first.
+        """
+        # Arrange
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as held:
+            held.bind(("", 0))
+            held.listen()
+            taken = held.getsockname()[1]
+            picks = iter([taken, _mosquitto._find_free_port()])
+            monkeypatch.setattr(_mosquitto, "_find_free_port", lambda: next(picks))
+            broker = MosquittoBroker(fixed_port=True)
+
+            try:
+                # Act
+                broker.start()
+
+                # Assert
+                assert broker.host_port != taken
+            finally:
+                with contextlib.suppress(Exception):
+                    broker.stop()
 
 
 class TestConnectDisconnect:
@@ -525,9 +556,9 @@ class TestMqtt5RetainedExpiry:
 class TestReconnection:
     """Verify MqttClient auto-reconnection after broker disruption.
 
-    Uses ``MosquittoBroker(host_port=...)``, which pins the host port via
+    Uses ``MosquittoBroker(fixed_port=True)``, which pins the host port via
     the ``_configure`` hook, so the port survives a Docker ``kill`` +
-    ``start`` cycle.  The broker config lives in the container's own
+    ``MosquittoBroker.restart`` cycle.  The broker config lives in the container's own
     filesystem, so it survives the restart too.  Each test gets its own
     container to avoid interfering with the module-scoped shared broker.
     """
@@ -541,11 +572,11 @@ class TestReconnection:
         Docker container (drops all TCP connections), restart the same
         container, verify the client reconnects within backoff window.
         """
-        port = _find_free_port()
-        container = MosquittoBroker(host_port=port)
+        container = MosquittoBroker(fixed_port=True)
 
         try:
             container.start()
+            port = container.host_port
             host = container.get_container_host_ip()
 
             # Use unique client ID with better collision avoidance
@@ -581,7 +612,7 @@ class TestReconnection:
                 assert not client.is_connected, "Client should detect broker gone"
 
                 # Phase 3: restart the same container (port preserved)
-                docker_container.start()
+                container.restart()
                 await asyncio.sleep(1)  # let mosquitto initialise
 
                 await _wait_connected(client, timeout=10.0)
@@ -603,11 +634,11 @@ class TestReconnection:
         publish on the restored broker, verify message received.  Proves
         the subscription tracking in MqttClient survives reconnection.
         """
-        port = _find_free_port()
-        container = MosquittoBroker(host_port=port)
+        container = MosquittoBroker(fixed_port=True)
 
         try:
             container.start()
+            port = container.host_port
             host = container.get_container_host_ip()
 
             received: list[tuple[str, str]] = []
@@ -654,7 +685,7 @@ class TestReconnection:
                 )
 
                 # Phase 3: restart, verify subscription restored via message
-                docker_container.start()
+                container.restart()
                 await asyncio.sleep(1)
 
                 await _wait_connected(subscriber, timeout=10.0)
@@ -692,25 +723,6 @@ class TestReconnection:
 # ---------------------------------------------------------------------------
 # Helpers
 # ---------------------------------------------------------------------------
-
-
-def _find_free_port() -> int:
-    """Find a free TCP port on localhost for fixed container bindings.
-
-    Raises:
-        OSError: If no free ports are available.
-    """
-    try:
-        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
-            s.bind(("127.0.0.1", 0))
-            port = s.getsockname()[1]
-            assert isinstance(port, int)
-            return port
-    except OSError as e:
-        raise OSError(
-            f"Failed to find free port for test container: {e}. "
-            "Check system socket availability."
-        ) from e
 
 
 def _is_connected(client: MqttClient) -> bool:
