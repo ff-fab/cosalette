@@ -37,7 +37,18 @@ if [ -d ".venv" ]; then
     fi
 fi
 
-uv sync --all-groups --all-extras
+# --locked: install exactly what uv.lock pins and fail on drift, so setup
+# (locally and in every devcontainer-run CI job) never rewrites uv.lock behind
+# your back. A checkout without a lock (e.g. a fresh scaffold) creates one first.
+if [ ! -f uv.lock ]; then
+    echo "⚠️  No uv.lock found; creating one with 'uv lock'..."
+    uv lock
+fi
+if ! uv sync --locked --all-groups --all-extras; then
+    echo "❌ uv.lock is out of date with pyproject.toml (or the sync failed)." >&2
+    echo "   Run 'uv lock', commit uv.lock, then rerun .devcontainer/post-create.sh." >&2
+    exit 1
+fi
 echo "✅ Python dependencies installed"
 
 # Ensure git is available before git-dependent setup steps.
