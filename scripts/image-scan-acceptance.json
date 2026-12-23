@@ -34,8 +34,8 @@
     },
     "parsers": {
       "owner": "cos-nxu6",
-      "expires": "2026-12-31",
-      "reason": "Includes critical CVE-2026-6653. Residual memory-safety and denial-of-service risk in XML, SQLite (now including the FTS5 heap overflows CVE-2026-154739 and 154740) and Perl tar processing. Re-evaluated 2026-12-23: Debian still offers no trixie fix (libxml2 is queued for a point release), CISA KEV lists none and EPSS stays below 0.004, so the weekly acceptance is extended by one week, not more. Restrict inputs to trusted project artifacts for privileged jobs, keep privileged jobs away from external XML and DTDs, and do not open untrusted SQLite databases. See .devcontainer/security-review-2026-12-23.md."
+      "expires": "2026-12-30",
+      "reason": "Includes critical CVE-2026-6653. Residual memory-safety and denial-of-service risk in XML, SQLite (now including the FTS5 heap overflows CVE-2026-154739 and 154740) and Perl tar processing. Re-evaluated 2026-12-23: Debian still offers no trixie fix (libxml2 is queued for a point release), CISA KEV lists none and EPSS stays below 0.004, but the new SQLite FTS5 heap overflows can execute code, so the risk went up and the review moves to 2026-12-30, within seven days. Restrict inputs to trusted project artifacts for privileged jobs, keep privileged jobs away from external XML and DTDs, and do not open untrusted SQLite databases. See .devcontainer/security-review-2026-12-23.md."
     },
     "repository_network": {
       "owner": "cos-nxu6",

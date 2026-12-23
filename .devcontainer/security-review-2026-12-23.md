@@ -37,17 +37,19 @@ Evidence used:
 `sshd_only` and `no_privilege_boundary` are unchanged. `unused_cli_paths` loses its sudo
 row.
 
-## Reachable with a critical advisory, next review by 31 December 2026
+## Reachable with a critical advisory, next review by 30 or 31 December 2026
 
 The weekly interval stays. Debian still marks CVE-2026-60002 (OpenSSH) and CVE-2026-6653
 (libxml2) as minor issues without a security update; the other libxml2 rows are queued
 for a trixie point release. Neither is known to be exploited. One more week is the
 longest extension the evidence supports for hostile-input paths with a critical rating.
+`parsers` gets one day less: the new SQLite FTS5 heap overflows can execute code, so its
+risk went up and its review must fall within seven days, on 30 December.
 
-| Group        | Change                                                                                                                                                                                                                  |
-| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ssh_client` | Expiry 24 → 31 December. Usage rules unchanged: connect only to trusted SSH endpoints and use fixed usernames.                                                                                                          |
-| `parsers`    | Expiry 24 → 31 December. Adds the SQLite FTS5 heap overflows CVE-2026-154739 and 154740 (no trixie fix). New usage rule: do not open untrusted SQLite databases. The XML, DTD and trusted-artifact rules are unchanged. |
+| Group        | Change                                                                                                                                                                                                                                            |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ssh_client` | Expiry 24 → 31 December. Usage rules unchanged: connect only to trusted SSH endpoints and use fixed usernames.                                                                                                                                    |
+| `parsers`    | Expiry 24 → 30 December, because the risk went up. Adds the SQLite FTS5 heap overflows CVE-2026-154739 and 154740 (no trixie fix). New usage rule: do not open untrusted SQLite databases. The XML, DTD and trusted-artifact rules are unchanged. |
 
 ## Reachable, next review by 30 December 2026 (unchanged)
 
