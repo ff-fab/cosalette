@@ -20,13 +20,17 @@ on:
     - cron: '0 6 * * 1'
   workflow_dispatch: # Manual trigger for ad-hoc scans
 
+# Least privilege (OpenSSF Scorecard Token-Permissions): read-only at the top,
+# SARIF upload rights only on the analysis job, mirroring the ci.yml leg.
 permissions:
   contents: read
-  security-events: write
 
 jobs:
   analyze:
     name: Analyze (${{ matrix.language }})
+    permissions:
+      contents: read
+      security-events: write
     # Code scanning is only available on private repos with GitHub Advanced
     # Security — skip entirely for private repos.
     if: github.event.repository.private == false
@@ -42,7 +46,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+      - uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
           languages: ${{ matrix.language }}
           build-mode: none
@@ -50,6 +54,6 @@ jobs:
           # and lower-precision security queries, for broader coverage.
           queries: security-extended
 
-      - uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+      - uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
           category: '/language:${{ matrix.language }}'
