@@ -1,0 +1,8 @@
+{
+  "name": "cosalette-docs-deploy",
+  "private": true,
+  "description": "Pinned surge CLI for .github/workflows/docs.yml",
+  "dependencies": {
+    "surge": "0.44.7"
+  }
+}
