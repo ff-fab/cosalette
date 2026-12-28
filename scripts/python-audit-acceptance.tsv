@@ -6,9 +6,9 @@
 # Columns (tab-separated): id	package	expires (YYYY-MM-DD)	owner	reason
 #
 # CVE-2026-137940 (GHSA-rr9w-vmjp-9cg9, moderate): ImageMath integer division and
-# modulo trap on INT32_MIN / -1 (SIGFPE). Re-evaluated 2026-12-23: every Pillow
-# release through 13.0.0 is affected and the fix (python-pillow/Pillow#10641) is
-# unreleased. Pillow is only a dev-group dependency of cairosvg, which rasterises
+# modulo trap on INT32_MIN / -1 (SIGFPE). Re-evaluated 2026-12-28: every Pillow
+# release through 13.0.0 is affected; the fix (python-pillow/Pillow#10641) is merged
+# for 13.1.0, due 2027-01-02, so the review date stays. Pillow is only a dev-group dependency of cairosvg, which rasterises
 # the repository's own brand SVGs (scripts/render_brand_assets.py); no code calls
 # ImageMath, and no untrusted images are processed. Impact is a crash of a local
 # developer script. Short review period: Pillow usually ships fixes within weeks.
