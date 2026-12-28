@@ -60,8 +60,8 @@ say the fix is not yet included. Issue `cos-6n7a` tracks checking the fix and
 recovery. It also tracks assessing the separate [migration 0059 blocked-state issue](https://github.com/gastownhall/beads/issues/7037)
 and upstream's recommendation to run `bd recompute-blocked` on affected stores.
 
-**bd 1.4.0 schema migration (one-way, operator only):** the devcontainer ships
-[bd 1.4.0](https://github.com/gastownhall/beads/releases/tag/v1.4.0), which
+**bd 1.4 schema migration (one-way, operator only):** the devcontainer ships
+[bd 1.4.1](https://github.com/gastownhall/beads/releases/tag/v1.4.1), which
 refuses a store created by bd 1.3.x — reads included — until someone consents with
 `bd migrate schema`. The migration cannot be undone except from a backup. Agents
 must **never** run `bd migrate schema` or set `BD_ALLOW_MIGRATE` /
