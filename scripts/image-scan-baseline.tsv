@@ -1,7 +1,6 @@
 # target	severity	id	package	installed	fixed-or-dash	acceptance-group
 debian	CRITICAL	CVE-2026-143060	linux-libc-dev	6.12.122-1	-	kernel_headers
 debian	CRITICAL	CVE-2026-146371	linux-libc-dev	6.12.122-1	-	kernel_headers
-debian	CRITICAL	CVE-2026-157425	linux-libc-dev	6.12.122-1	-	kernel_headers
 debian	CRITICAL	CVE-2026-157469	linux-libc-dev	6.12.122-1	-	kernel_headers
 debian	CRITICAL	CVE-2026-60002	openssh-client	1:10.0p1-7+deb13u4	-	ssh_client
 debian	CRITICAL	CVE-2026-6653	libxml2	2.12.7+dfsg+really2.9.14-2.1+deb13u3	-	parsers
@@ -106,6 +105,7 @@ debian	HIGH	CVE-2026-146370	linux-libc-dev	6.12.122-1	-	kernel_headers
 debian	HIGH	CVE-2026-146372	linux-libc-dev	6.12.122-1	-	kernel_headers
 debian	HIGH	CVE-2026-146373	linux-libc-dev	6.12.122-1	-	kernel_headers
 debian	HIGH	CVE-2026-146376	linux-libc-dev	6.12.122-1	-	kernel_headers
+debian	HIGH	CVE-2026-146388	linux-libc-dev	6.12.122-1	-	kernel_headers
 debian	HIGH	CVE-2026-146390	linux-libc-dev	6.12.122-1	-	kernel_headers
 debian	HIGH	CVE-2026-146394	linux-libc-dev	6.12.122-1	-	kernel_headers
 debian	HIGH	CVE-2026-146838	libc-bin	2.41-12+deb13u6	-	absent_components
@@ -131,6 +131,7 @@ debian	HIGH	CVE-2026-157363	linux-libc-dev	6.12.122-1	-	kernel_headers
 debian	HIGH	CVE-2026-157367	linux-libc-dev	6.12.122-1	-	kernel_headers
 debian	HIGH	CVE-2026-157382	linux-libc-dev	6.12.122-1	-	kernel_headers
 debian	HIGH	CVE-2026-157400	linux-libc-dev	6.12.122-1	-	kernel_headers
+debian	HIGH	CVE-2026-157425	linux-libc-dev	6.12.122-1	-	kernel_headers
 debian	HIGH	CVE-2026-157440	linux-libc-dev	6.12.122-1	-	kernel_headers
 debian	HIGH	CVE-2026-157441	linux-libc-dev	6.12.122-1	-	kernel_headers
 debian	HIGH	CVE-2026-157451	linux-libc-dev	6.12.122-1	-	kernel_headers
@@ -171,6 +172,7 @@ debian	HIGH	CVE-2026-157612	linux-libc-dev	6.12.122-1	-	kernel_headers
 debian	HIGH	CVE-2026-157637	linux-libc-dev	6.12.122-1	-	kernel_headers
 debian	HIGH	CVE-2026-157638	linux-libc-dev	6.12.122-1	-	kernel_headers
 debian	HIGH	CVE-2026-157639	linux-libc-dev	6.12.122-1	-	kernel_headers
+debian	HIGH	CVE-2026-157642	linux-libc-dev	6.12.122-1	-	kernel_headers
 debian	HIGH	CVE-2026-157643	linux-libc-dev	6.12.122-1	-	kernel_headers
 debian	HIGH	CVE-2026-157651	linux-libc-dev	6.12.122-1	-	kernel_headers
 debian	HIGH	CVE-2026-157659	linux-libc-dev	6.12.122-1	-	kernel_headers
@@ -180,6 +182,8 @@ debian	HIGH	CVE-2026-157678	linux-libc-dev	6.12.122-1	-	kernel_headers
 debian	HIGH	CVE-2026-157680	linux-libc-dev	6.12.122-1	-	kernel_headers
 debian	HIGH	CVE-2026-157692	linux-libc-dev	6.12.122-1	-	kernel_headers
 debian	HIGH	CVE-2026-157697	linux-libc-dev	6.12.122-1	-	kernel_headers
+debian	HIGH	CVE-2026-160591	vim-common	2:9.1.1230-2+deb13u2	-	absent_components
+debian	HIGH	CVE-2026-160591	vim-tiny	2:9.1.1230-2+deb13u2	-	absent_components
 debian	HIGH	CVE-2026-16742	libsystemd0	257.13-1~deb13u1	-	absent_components
 debian	HIGH	CVE-2026-16742	libudev1	257.13-1~deb13u1	-	absent_components
 debian	HIGH	CVE-2026-23102	linux-libc-dev	6.12.122-1	-	kernel_headers

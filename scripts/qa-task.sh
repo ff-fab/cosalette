@@ -334,7 +334,7 @@ _run_impl() {
             # failure-threshold=warning: exit on warning-level and above (error, warning)
             # but not info-level messages.
             # renovate: datasource=docker depName=ghcr.io/hadolint/hadolint
-            HADOLINT_IMAGE="${HADOLINT_IMAGE:-ghcr.io/hadolint/hadolint:v2.16.1@sha256:e34c5043282e5d76212d5aff8e0cf002fb9348d6ccf19bd487b4a4675a16ff6d}"
+            HADOLINT_IMAGE="${HADOLINT_IMAGE:-ghcr.io/hadolint/hadolint:v2.19.0@sha256:bc75d960fda2b159d4cb351f4c0858bc96b0084ec2620de1dd64a8311f2aa202}"
             if ! command -v docker >/dev/null 2>&1; then
                 if [ "${CI:-}" = "true" ]; then
                     echo "security:docker:lint: Docker required in CI but not found" >&2
