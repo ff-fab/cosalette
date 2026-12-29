@@ -5,7 +5,7 @@
     "kernel_headers": {
       "owner": "cos-nxu6",
       "expires": "2027-01-17",
-      "reason": "linux-libc-dev ships only userspace ABI headers and documentation, with no executable code in the image. The CI runner executes its own Azure kernel. Track host applicability separately under cos-dam4. Any new header package version changes the fingerprints and is reviewed then. Re-evaluated 2026-12-28: 77 new advisories, three of them critical (CVE-2026-146371, 157425 and 157469), are runtime-kernel bugs without a trixie fix and join this group; review date kept. See .devcontainer/security-review-2026-12-28.md."
+      "reason": "linux-libc-dev ships only userspace ABI headers and documentation, with no executable code in the image. The CI runner executes its own Azure kernel. Track host applicability separately under cos-dam4. Any new header package version changes the fingerprints and is reviewed then. Re-evaluated 2026-12-28: 77 new advisories, three of them critical (CVE-2026-146371, 157425 and 157469), are runtime-kernel bugs without a trixie fix and join this group; review date kept. Re-evaluated 2026-12-29: CVE-2026-146388 (tun) and CVE-2026-157642 (IPv6 fragment reassembly) join on the same ground, and CVE-2026-157425 (iSCSI target) is now rated high, not critical. See .devcontainer/security-review-2026-12-28.md and security-review-2026-12-29.md."
     },
     "sshd_only": {
       "owner": "cos-nxu6",
@@ -15,7 +15,7 @@
     "absent_components": {
       "owner": "cos-nxu6",
       "expires": "2027-01-17",
-      "reason": "The vulnerable components are not installed or not configured: systemd-homed, GnuPG's tpm2daemon, the libxml2 Python bindings, the sqlite3 command-line shell, the Kerberos KDC and kadmind, Kerberos services that map principals with auth_to_local, the yi_US locale (CP1255) of glibc, vim's runtime scripts (vim-runtime) and any program linked against NSS. Only shared libraries or data from the same source packages are present. Re-evaluated 2026-12-28: vim CVE-2026-154491 joins because its ccomplete.vim script is not installed; review date kept. See .devcontainer/security-review-2026-12-28.md."
+      "reason": "The vulnerable components are not installed or not configured: systemd-homed, GnuPG's tpm2daemon, the libxml2 Python bindings, the sqlite3 command-line shell, the Kerberos KDC and kadmind, Kerberos services that map principals with auth_to_local, the yi_US locale (CP1255) of glibc, vim's runtime scripts (vim-runtime) and any program linked against NSS. Only shared libraries or data from the same source packages are present. Re-evaluated 2026-12-28: vim CVE-2026-154491 joins because its ccomplete.vim script is not installed; review date kept. Re-evaluated 2026-12-29: vim CVE-2026-160591 joins because it needs modelines, which are off in the image's vi, view, ex and vim.tiny. Do not set 'modeline' in a personal vimrc. See .devcontainer/security-review-2026-12-28.md and security-review-2026-12-29.md."
     },
     "no_privilege_boundary": {
       "owner": "cos-nxu6",
@@ -50,7 +50,7 @@
     "go_tools": {
       "owner": "cos-nxu6",
       "expires": "2027-01-11",
-      "reason": "Embedded Go dependencies in the RootlessKit, Buildx, Dolt, bd, Syft and Task executables. Re-evaluated 2026-12-28: RootlessKit 3.4.0, Buildx 0.39.1 and Task 3.55.0 are still the latest releases, and Dolt 2.8.6 and 2.9.1 still use Go 1.27.3, so no upgrade clears their rows. CISA KEV lists none and EPSS peaks at 0.013 (CVE-2026-97044), so the acceptance is extended by two weeks from this review. The bd rows go with bd 1.4.1 (#622), and Syft 1.58.0 (#621) clears all Syft rows except x/net. Use trusted build contexts, archives, registries and Dolt remotes in privileged jobs, never list registries as insecure, keep listeners private, and configure no https:// proxy. See .devcontainer/security-review-2026-12-28.md."
+      "reason": "Embedded Go dependencies in the RootlessKit, Buildx, Dolt, Syft and Task executables. Re-evaluated 2026-12-28: RootlessKit 3.4.0, Buildx 0.39.1 and Task 3.55.0 are still the latest releases, and Dolt 2.8.6 and 2.9.1 still use Go 1.27.3, so no upgrade clears their rows. CISA KEV lists none and EPSS peaks at 0.013 (CVE-2026-97044), so the acceptance is extended by two weeks from this review. bd 1.4.1 (#622) removed all bd rows, and Syft 1.58.0 (#621) all Syft rows except x/net. Use trusted build contexts, archives, registries and Dolt remotes in privileged jobs, never list registries as insecure, keep listeners private, and configure no https:// proxy. See .devcontainer/security-review-2026-12-28.md."
     }
   }
 }
