@@ -12,7 +12,7 @@ SHELL ["/bin/bash", "-euo", "pipefail", "-c"]
 
 # Install uv (fast Python package manager)
 # renovate: datasource=docker depName=ghcr.io/astral-sh/uv
-COPY --from=ghcr.io/astral-sh/uv:0.13.15@sha256:9e1afff0fa28872489c48436636abdb8b81f1a7cb4ad2052e73cb28b834f0027 /uv /uvx /bin/
+COPY --from=ghcr.io/astral-sh/uv:0.14.0@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f /uv /uvx /bin/
 
 # The pinned Python base image includes an older GitPython release. Keep the
 # global installation patched for devcontainer utilities that import it.
@@ -42,10 +42,10 @@ RUN pipx uninstall pipenv \
 
 # Install syft (SBOM generator — https://github.com/anchore/syft)
 # renovate: datasource=github-releases depName=anchore/syft extractVersion=^v(?<version>.*)$
-ARG SYFT_VERSION=1.57.2
+ARG SYFT_VERSION=1.58.0
 # SHA-256 digests, refreshed on Renovate bumps by .github/workflows/renovate-checksums.yml (ADR-090)
-ARG SYFT_SHA256_AMD64=ad92bd3ec1b94a3df01d4d0aec199afa9c42b72e86da436ff5f837914d32706b
-ARG SYFT_SHA256_ARM64=8efe605309c98798e1ee0cffdcf1c05ca26819b4cd44c0b03650f1e963e9bdb6
+ARG SYFT_SHA256_AMD64=8bf6b1b9f1cd0b9eaca595f8f4b45f5d2815850a5b0f78d31fac0023772d24e8
+ARG SYFT_SHA256_ARM64=3d9c44f7ce58599d3bd81461dfec1db79d0df5590485376831b079896448b1e2
 RUN set -eux; \
     ARCH="$(dpkg --print-architecture)"; \
     case "${ARCH}" in \
@@ -254,7 +254,7 @@ RUN set -eux; \
 # is macOS-only as of beads v1.0.0.
 # The official image ships the same static binary as the release tarball;
 # Renovate updates its tag and digest together (ADR-090).
-COPY --from=dolthub/dolt:2.8.4@sha256:1069bf5d42a7b7e7a9b6f31982aa1ae5bc12c2d49614dd881bb5cc50487eda81 /usr/local/bin/dolt /usr/local/bin/dolt
+COPY --from=dolthub/dolt:2.8.6@sha256:0b2110416d6f3e4041a41bdb4de3653fa899c12fe81683231f1748d0a9279bee /usr/local/bin/dolt /usr/local/bin/dolt
 # Dolt stores this setting per home; configure build-time root and vscode.
 RUN dolt config --global --add versioncheck.disabled true \
     && runuser -u vscode -- env HOME=/home/vscode \
@@ -267,10 +267,10 @@ RUN dolt config --global --add versioncheck.disabled true \
 # The tarball ships a single static-ish binary; an ICU compatibility symlink
 # is created when the binary links against a different ICU than the OS provides.
 # renovate: datasource=github-releases depName=gastownhall/beads
-ARG BD_VERSION=v1.4.0
+ARG BD_VERSION=v1.4.1
 # SHA-256 digests, refreshed on Renovate bumps by .github/workflows/renovate-checksums.yml (ADR-090)
-ARG BD_SHA256_AMD64=aa15ed0645ad56ccccfb152d636c88877a3b8715c5c0c4a517da72dab0b81c5d
-ARG BD_SHA256_ARM64=aeeb3adf3bec5d6d85a682d6e45db42f674d0f874e4dd17b8cc75047dd233ad0
+ARG BD_SHA256_AMD64=52198be6685886f30a0f05d2888f1c5731c500ae3fb48f330f53ddb98a979160
+ARG BD_SHA256_ARM64=33b0400d8ab9ec5ec631d30d4950eca416934a9e9a37e778c2e2b3f377cb6ed1
 RUN set -eux; \
     ARCH=$(dpkg --print-architecture); \
     case "${ARCH}" in \
@@ -371,10 +371,10 @@ RUN set -eux; \
 
 # Install opencode (AI coding agent — https://opencode.ai)
 # renovate: datasource=github-releases depName=anomalyco/opencode
-ARG OPENCODE_VERSION=v2.4.5
+ARG OPENCODE_VERSION=v2.6.6
 # SHA-256 digests, refreshed on Renovate bumps by .github/workflows/renovate-checksums.yml (ADR-090)
-ARG OPENCODE_SHA256_AMD64=51a439e5522d4dd05c2ac8e97cf3cfddeffdc3d4116f644acb901741d940fdff
-ARG OPENCODE_SHA256_ARM64=d9728b00903624972871c9c19d5c66a1851f8499d532c93666acf5a465454a5e
+ARG OPENCODE_SHA256_AMD64=66c939505a2f03124afbe472501be419ab12c41458563ae09932c8bc6aa5072e
+ARG OPENCODE_SHA256_ARM64=503b9673ef2d38ff0ac9253388b9eb51a239d7d11af2fc8388d9872e0a67bba2
 RUN set -eux; \
     ARCH=$(dpkg --print-architecture); \
     case "${ARCH}" in \

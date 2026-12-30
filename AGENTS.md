@@ -52,12 +52,11 @@ an input — so never commit it. Keeping it untracked keeps a large regenerated 
 of PR diffs and avoids a second, divergent copy of the issue data. Issue data lives in
 the Dolt DB and travels over the Dolt remote instead.
 
-**Beads history:** Until the fix for
-[upstream issue 7039](https://github.com/gastownhall/beads/issues/7039) is released and
-recovery is verified, do not run `bd compact` or `bd flatten` on clones that adopted
-migration 0062 by pull or bootstrap, or were cloned afterward. These commands can erase
-the history needed to restore missing audit events. See the workflow instructions and
-tracking issue `cos-6n7a`.
+**Beads schema:** The shared store needs bd 1.4 or newer (schema v74). If bd refuses the
+store because of its schema version, do **not** run `bd migrate schema`; follow "Schema
+version" in the [workflow instructions](.github/instructions/workflow.instructions.md).
+Do not run `bd compact` or `bd flatten` on a clone before bd 1.4 has opened it once and
+restored its older audit events.
 
 ### Closing issues: after merge, not at PR time
 

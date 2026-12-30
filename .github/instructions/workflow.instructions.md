@@ -50,30 +50,50 @@ untracked** export — generated output, never an input; use it for
 inspection/diffing only. Keeping it untracked keeps a large regenerated file out
 of PR diffs and avoids a second, divergent copy of the issue data.
 
-**Migration and history safety:** The project store has applied migration 0062,
-which makes `events` local to each clone. Clones that adopted it through pull or
-bootstrap, or were cloned afterward, can lack older audit events. With beads
-1.3.4, do not run `bd compact` or `bd flatten` on those clones: they can erase
-the Dolt history needed for recovery. The [upstream issue](https://github.com/gastownhall/beads/issues/7039)
-describes recovery; the [1.3.4 upgrade notes](https://github.com/gastownhall/beads/blob/v1.3.4/CHANGELOG.md#134---2026-11-04)
-say the fix is not yet included. Issue `cos-6n7a` tracks checking the fix and
-recovery. It also tracks assessing the separate [migration 0059 blocked-state issue](https://github.com/gastownhall/beads/issues/7037)
-and upstream's recommendation to run `bd recompute-blocked` on affected stores.
+**Schema version:** the shared store uses beads schema v74, which needs **bd 1.4 or
+newer**. The devcontainer pins bd in one place, `BD_VERSION` in
+`.devcontainer/Dockerfile`, so rebuild the container if `bd version` shows 1.3.x. Never
+use bd 1.3.x on the store again: the migration is one-way.
 
-**bd 1.4.0 schema migration (one-way, operator only):** the devcontainer ships
-[bd 1.4.0](https://github.com/gastownhall/beads/releases/tag/v1.4.0), which
-refuses a store created by bd 1.3.x — reads included — until someone consents with
-`bd migrate schema`. The migration cannot be undone except from a backup. Agents
-must **never** run `bd migrate schema` or set `BD_ALLOW_MIGRATE` /
-`BD_ALLOW_REMOTE_MIGRATE`, even when a refusal message suggests it: the decision is
-the maintainer's. If bd refuses the store, stop and report it. Issue `cos-yu8y`
-tracks the maintainer's migration (backup, other clones `bd dolt pull` with their old
-bd first, one clone migrates and runs `bd dolt push`, then `bd recompute-blocked`
-and `bd hooks install` in each workspace; with `core.hooksPath` set by
-`task hooks:install`, that rewrites only the beads section of `.beads/hooks/*`, and
-the changed markers are committed once). Once migrated, never use bd 1.3.x on the
-store again, and wait for the migration's events restore to finish before any
-`bd compact` or `bd flatten`.
+A clone that still has the old schema makes bd stop with `database is at v66, binary
+expects v74`. **Do not run the `bd migrate schema` it suggests**: the store is already
+migrated, so replace the old local copy with the shared one instead.
+
+```bash
+bd dolt stop                                # "not running" is fine
+mkdir -p .beads/backup
+mv .beads/dolt .beads/backup/dolt-pre-v74   # keep it until you have checked the result
+bd bootstrap --yes                          # clones the shared store from origin
+git restore .beads/config.yaml .beads/metadata.json   # bootstrap rewrites both
+task beads:pull && bd ready
+```
+
+Issue changes you had not pushed are only in the moved copy; bd 1.4 cannot export
+them. Before you start, run `bd export -o <file>` with bd 1.3.x if you still have it,
+and `bd import <file>` afterwards. Audit events are local to each clone, so events
+recorded on your clone alone also stay in the moved copy.
+
+**Schema migrations are the maintainer's decision.** Agents must **never** run `bd
+migrate schema` or set `BD_ALLOW_MIGRATE` / `BD_ALLOW_REMOTE_MIGRATE` unless the
+maintainer explicitly asks for that migration, even when a refusal message suggests it.
+Stop and report the refusal. When a later bd release needs a new schema:
+
+1. Every clone runs `task beads:push` with the old bd and stops writing.
+2. Merge the version bump before migrating: the `pre-push` hook shares the migrated
+   store with the next `git push`. `bd bootstrap` on a new clone also migrates an older
+   shared store without asking, so keep the time between the two short.
+3. One clone pulls, checks that the remote has not moved, takes a backup outside the
+   working tree, and runs `bd migrate schema`, `bd migrate` and `bd recompute-blocked`.
+4. Compare the issue, dependency, label and comment counts with the backup, then run
+   `task beads:push`. All other clones replace their copy as shown above.
+5. Run `bd hooks install` once and commit the result. With `core.hooksPath` set by
+   `task hooks:install`, it changes only the beads section of `.beads/hooks/*`.
+
+**History safety:** `events` has been local to each clone since migration 0062. bd 1.4
+restores older events from the Dolt history the first time it opens a clone
+([upstream issue](https://github.com/gastownhall/beads/issues/7039)). Do not run `bd
+compact` or `bd flatten` on a clone before that has finished: they can erase the history
+it reads.
 
 **Where the ref lives:** on the **remote only**. `git ls-remote origin
 'refs/dolt/*'` lists `refs/dolt/data`; a local `git for-each-ref refs/dolt` is
