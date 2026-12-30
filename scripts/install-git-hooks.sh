@@ -17,7 +17,7 @@
 # set; the script lists them so you can remove them.
 #
 # Do not run `bd hooks install` here: it rewrites the version markers in the
-# tracked hooks and dirties the tree. After a bd upgrade (cos-yu8y), the
+# tracked hooks and dirties the tree. After a bd upgrade, the
 # maintainer runs it once; with core.hooksPath set it rewrites only the beads
 # section of .beads/hooks/* in place, and the result is committed.
 set -euo pipefail
