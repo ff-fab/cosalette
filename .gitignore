@@ -268,3 +268,6 @@ issues.jsonl
 
 # Native cosalette-health probe staged for platform wheels (scripts/bundle-health-probe.sh)
 packages/data/
+
+# Locked surge CLI installed by .github/workflows/docs.yml
+.github/surge/node_modules/

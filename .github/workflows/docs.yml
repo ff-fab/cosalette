@@ -1,6 +1,7 @@
 # Documentation — build, preview, and deploy (ADR-007, ADR-030)
 #
-# On pull requests (docs changed):  builds with PR channel flags → deploys preview
+# On pull requests (docs or surge CLI lockfile changed): builds with PR channel flags
+#                    → deploys preview
 # On pull requests (no docs change): changes job skips build; docs-gate still passes
 # On PR close:       tears down the surge.sh preview (pull_request_target; it needs
 #                    a repository Actions event policy that allows that event, see
@@ -21,6 +22,7 @@ on:
       - 'overrides/**'
       - 'zensical.toml'
       - 'uv.lock'
+      - '.github/surge/**'
   pull_request:
     types: [opened, synchronize, reopened]
   pull_request_target:
@@ -30,6 +32,7 @@ on:
       - 'overrides/**'
       - 'zensical.toml'
       - 'uv.lock'
+      - '.github/surge/**'
 
 env:
   DEVCONTAINER_IMAGE: ghcr.io/ff-fab/cosalette-devcontainer
@@ -65,6 +68,7 @@ jobs:
               - 'overrides/**'
               - 'zensical.toml'
               - 'uv.lock'
+              - '.github/surge/**'
       - name: Decide if docs build is needed
         id: decide
         env:
