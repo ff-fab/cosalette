@@ -1,6 +1,7 @@
 # Documentation — build, preview, and deploy (ADR-007, ADR-030)
 #
-# On pull requests (docs changed):  builds with PR channel flags → deploys preview
+# On pull requests (docs or surge CLI lockfile changed): builds with PR channel flags
+#                    → deploys preview
 # On pull requests (no docs change): changes job skips build; docs-gate still passes
 # On PR close:       tears down the surge.sh preview (pull_request_target; it needs
 #                    a repository Actions event policy that allows that event, see
@@ -21,6 +22,7 @@ on:
       - 'overrides/**'
       - 'zensical.toml'
       - 'uv.lock'
+      - '.github/surge/**'
   pull_request:
     types: [opened, synchronize, reopened]
   pull_request_target:
@@ -30,6 +32,7 @@ on:
       - 'overrides/**'
       - 'zensical.toml'
       - 'uv.lock'
+      - '.github/surge/**'
 
 env:
   DEVCONTAINER_IMAGE: ghcr.io/ff-fab/cosalette-devcontainer
@@ -65,6 +68,7 @@ jobs:
               - 'overrides/**'
               - 'zensical.toml'
               - 'uv.lock'
+              - '.github/surge/**'
       - name: Decide if docs build is needed
         id: decide
         env:
@@ -160,6 +164,12 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     steps:
+      - name: Check out the locked surge CLI
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/surge
+
       - name: Download site artifact
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
@@ -174,8 +184,8 @@ jobs:
             echo "::warning::SURGE_TOKEN not set — skipping main docs deploy"
             exit 0
           fi
-          npm install -g surge@0.44.4
-          surge site/ cosalette-main.surge.sh --token "$SURGE_TOKEN"
+          npm ci --prefix .github/surge --ignore-scripts
+          .github/surge/node_modules/.bin/surge site/ cosalette-main.surge.sh --token "$SURGE_TOKEN"
 
   deploy-preview:
     name: Deploy Preview
@@ -189,6 +199,12 @@ jobs:
     env:
       SURGE_DOMAIN: cosalette-pr-${{ github.event.pull_request.number }}.surge.sh
     steps:
+      - name: Check out the locked surge CLI
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/surge
+
       - name: Download site artifact
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
@@ -205,8 +221,8 @@ jobs:
             echo "deployed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          npm install -g surge@0.44.4
-          surge site/ "$SURGE_DOMAIN" --token "$SURGE_TOKEN"
+          npm ci --prefix .github/surge --ignore-scripts
+          .github/surge/node_modules/.bin/surge site/ "$SURGE_DOMAIN" --token "$SURGE_TOKEN"
           echo "deployed=true" >> "$GITHUB_OUTPUT"
 
       - name: Build changed-pages list
@@ -268,7 +284,8 @@ jobs:
   teardown:
     name: Teardown Preview
     # pull_request_target runs in base branch context — safe because this job never
-    # checks out or executes PR code, only tears down the Surge domain
+    # checks out or executes PR code: it takes the surge CLI lockfile from the base
+    # branch and only tears down the Surge domain
     if: github.event.action == 'closed'
     runs-on: ubuntu-latest
     permissions:
@@ -286,6 +303,14 @@ jobs:
           comment-author: 'github-actions[bot]'
           body-includes: Documentation Preview
 
+      - name: Check out the locked surge CLI
+        # No ref: pull_request_target checks out the base branch, never PR code
+        if: steps.find.outputs.comment-id != ''
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/surge
+
       - name: Teardown Surge preview
         if: steps.find.outputs.comment-id != ''
         env:
@@ -295,8 +320,8 @@ jobs:
             echo "::warning::SURGE_TOKEN not set — skipping teardown"
             exit 0
           fi
-          npm install -g surge@0.44.4
-          surge teardown "$SURGE_DOMAIN" --token "$SURGE_TOKEN"
+          npm ci --prefix .github/surge --ignore-scripts
+          .github/surge/node_modules/.bin/surge teardown "$SURGE_DOMAIN" --token "$SURGE_TOKEN"
 
       - name: Update comment to closed state
         if: steps.find.outputs.comment-id != ''
